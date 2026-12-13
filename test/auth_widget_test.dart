@@ -227,4 +227,38 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     flow.dispose();
   });
+
+  testWidgets('Account verified welcome draws a finite entrance without blocking Continue', (tester) async {
+    _size(tester, const Size(390, 740));
+    final flow = FlowController()..selectRole(Role.traveller);
+    flow.startOtp('demo@example.com', reset: false);
+    expect(flow.verifyOtp(flow.otp), isTrue);
+    await tester.pumpWidget(MaterialApp(
+      theme: stayLoTheme(),
+      builder: (context, screen) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: false),
+        child: screen!,
+      ),
+      home: AccountVerifiedScreen(flow),
+    ));
+    final headingOpacity = find.descendant(
+      of: find.byKey(const ValueKey('welcome-heading-reveal')),
+      matching: find.byType(Opacity),
+    ).first;
+    final mark = find.byKey(const ValueKey('welcome-mark-paint'));
+    final initialPainter = tester.widget<CustomPaint>(mark).painter!;
+    expect(tester.widget<Opacity>(headingOpacity).opacity, 0);
+    expect(_enabled(tester, 'Explore stays'), isTrue);
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(tester.widget<Opacity>(headingOpacity).opacity, greaterThan(0));
+    expect(tester.widget<Opacity>(headingOpacity).opacity, lessThan(1));
+    expect(tester.widget<CustomPaint>(mark).painter!.shouldRepaint(initialPainter), isTrue);
+    await tester.pump(const Duration(milliseconds: 1500));
+    expect(tester.widget<Opacity>(headingOpacity).opacity, 1);
+    await _tap(tester, _button('Explore stays'));
+    expect(flow.page, PageId.travellerDashboard);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
 }

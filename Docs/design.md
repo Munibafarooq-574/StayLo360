@@ -114,7 +114,7 @@ Existing:
 - Screen transition AnimatedSwitcher 330 ms fade + slight horizontal slide.
 - Rise 420 ms default + delay parameter, upward 15 dp.
 - ZoomPhoto 9 seconds one-way, repeat reverse, scale 1.00 to 1.18.
-- Animated success mark via elastic scale.
+- Animated success mark via elastic scale. Account Verified uses the approved 900ms page entrance, finite gold circle/animated tick and fading ripple, staggered heading and supporting text; CTA is visible and enabled throughout. Reduced motion uses the original static check. Other success and pending screens retain existing motion.
 Target:
 - Micro feedback 120–180 ms, navigation 250–330 ms, content 330–420 ms, cinematic image motion 8–10 seconds. Ease out for entry, ease in-out for continuous image motion. Avoid repeated heavy motion on list cards; animate only first entry, use bounded clip and dispose controllers.
 - Respect MediaQuery.disableAnimations; show completed logo immediately in reduced motion, stop ripples/auto-zoom, no forced delays; user can continue even before splash finishes. Tour auto-spin optional and pauseable.

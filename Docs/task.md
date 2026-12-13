@@ -43,7 +43,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |
 | A08 | DRAFT — refined | signup_screen.dart | required name, email syntax, fixed +92 with 10 national digits starting 3, 8+ characters/uppercase/lowercase/digit/special/no whitespace, first missing rule only (one concise message, hidden when valid), confirmation match, eye toggles, disabled until valid; mock Google |
 | A09 | DRAFT — refined | otp_screen.dart | six numeric cells, disabled until complete, wrong code error, resend clears, context-specific navigation; demo only |
-| A10 | DRAFT | account_verified_screen.dart | correct role next page |
+| A10 | DRAFT — welcome motion refined | account_verified_screen.dart + shared success shell | 900ms entry, finite drawn check/ripples and staggered copy, reduced motion, correct role next page; test pending |
 | A11 | DRAFT — refined | forgot_password_screen.dart | valid email -> recovery OTP |
 | A12 | DRAFT — refined | reset_password_screen.dart | same first-missing-rule message, confirmation match, disabled until valid |
 | A13 | DRAFT | password_updated_screen.dart | mock success -> login |
@@ -58,7 +58,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
 | A24 | DRAFT — corrective patch after 6 failing widget matrix cases | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases, retest corrective patch NEXT |
-| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | all 21 pass (added motion-enabled three-slide timeline test); investigate any remaining failure before device QA |
+| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | all 22 pass (added onboarding and account-verified motion tests); investigate any remaining failure before device QA |
 
 ## P2 — models and shared building blocks
 | ID | Status | One small action | Acceptance |

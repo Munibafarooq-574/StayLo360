@@ -250,14 +250,38 @@ class SuccessShell extends StatelessWidget {
   final String first, emphasis, message, button;
   final VoidCallback onNext;
   final IconData icon;
+  final bool celebrate;
   const SuccessShell({super.key, required this.first, required this.emphasis,
     required this.message, required this.button, required this.onNext,
-    this.icon = Icons.check});
+    this.icon = Icons.check, this.celebrate = false});
   @override
   Widget build(BuildContext context) {
     final reduced = MediaQuery.disableAnimationsOf(context);
+    final animatedWelcome = celebrate && !reduced;
     final mark = CircleAvatar(radius: 44, backgroundColor: gold,
       child: Icon(icon, color: forest, size: 46));
+    final title = EditorialTitle(first, emphasis, size: 40, textAlign: TextAlign.center);
+    final description = Text(message, textAlign: TextAlign.center,
+      style: const TextStyle(color: mist, fontSize: 14, height: 1.5));
+    final content = Column(mainAxisSize: MainAxisSize.min, children: [
+      if (animatedWelcome) const _WelcomeMark()
+      else if (reduced) mark
+      else TweenAnimationBuilder<double>(
+        tween: Tween(begin: .4, end: 1),
+        duration: const Duration(milliseconds: 650),
+        curve: Curves.elasticOut,
+        builder: (_, t, child) => Transform.scale(scale: t, child: child),
+        child: mark),
+      const SizedBox(height: 22),
+      if (animatedWelcome)
+        _WelcomeReveal(key: const ValueKey('welcome-heading-reveal'),
+          delay: 650, duration: 1400, child: title)
+      else title,
+      const SizedBox(height: 12),
+      if (animatedWelcome)
+        _WelcomeReveal(delay: 1150, duration: 1000, child: description)
+      else description,
+    ]);
     return Scaffold(backgroundColor: forest, body: Stack(fit: StackFit.expand, children: [
       if (reduced) Image.asset('${assets}swat-lodge.jpg', fit: BoxFit.cover)
       else const ZoomPhoto('swat-lodge.jpg'),
@@ -272,25 +296,115 @@ class SuccessShell extends StatelessWidget {
             children: [
               const Brand(width: 155),
               Padding(padding: const EdgeInsets.symmetric(vertical: 24),
-                child: _AuthRise(child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  if (reduced) mark else TweenAnimationBuilder<double>(
-                    tween: Tween(begin: .4, end: 1),
-                    duration: const Duration(milliseconds: 650),
-                    curve: Curves.elasticOut,
-                    builder: (_, t, child) => Transform.scale(scale: t, child: child),
-                    child: mark),
-                  const SizedBox(height: 22),
-                  EditorialTitle(first, emphasis, size: 40, textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  Text(message, textAlign: TextAlign.center,
-                    style: const TextStyle(color: mist, fontSize: 14, height: 1.5)),
-                ])),
+                child: animatedWelcome ? content : _AuthRise(child: content),
               ),
-              GoldButton(button, onNext),
+              if (animatedWelcome)
+                _WelcomeReveal(delay: 550, duration: 1200,
+                  minimumOpacity: .65, distance: 8,
+                  child: GoldButton(button, onNext))
+              else GoldButton(button, onNext),
             ],
           )),
         )),
       )),
     ]));
   }
+}
+
+/// One finite entrance; a visible CTA never waits for the animation to finish.
+class _WelcomeReveal extends StatelessWidget {
+  final int delay, duration;
+  final double minimumOpacity, distance;
+  final Widget child;
+
+  const _WelcomeReveal({
+    super.key, required this.delay, required this.duration, required this.child,
+    this.minimumOpacity = 0, this.distance = 18,
+  });
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: 0.0, end: 1.0),
+    duration: Duration(milliseconds: delay + duration),
+    child: child,
+    builder: (_, value, child) {
+      final t = Interval(delay / (delay + duration), 1,
+        curve: Curves.easeInOutSine).transform(value);
+      return Opacity(
+        opacity: minimumOpacity + (1 - minimumOpacity) * t,
+        child: Transform.translate(offset: Offset(0, distance * (1 - t)),
+          child: child),
+      );
+    },
+  );
+}
+
+/// Keeps the original 88dp mark footprint; ripples briefly extend around it.
+class _WelcomeMark extends StatelessWidget {
+  const _WelcomeMark();
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Demo account verified',
+    child: SizedBox(width: 88, height: 88,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.0, end: 1.0),
+        duration: const Duration(milliseconds: 2600),
+        builder: (_, t, _) => Stack(clipBehavior: Clip.none, children: [
+          Positioned(left: -22, top: -22, width: 132, height: 132,
+            child: CustomPaint(
+              key: const ValueKey('welcome-mark-paint'),
+              painter: _WelcomeMarkPainter(t),
+            ),
+          ),
+        ]),
+      ),
+    ),
+  );
+}
+
+class _WelcomeMarkPainter extends CustomPainter {
+  final double progress;
+  const _WelcomeMarkPainter(this.progress);
+
+  double _stage(int start, int duration, {Curve curve = Curves.easeInOutSine}) =>
+      Interval(start / 2600, (start + duration) / 2600, curve: curve)
+        .transform(progress);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    for (final start in [600, 850]) {
+      final t = _stage(start, 1500, curve: Curves.easeOut);
+      if (t > 0 && t < 1) {
+        canvas.drawCircle(center, 44 + 20 * t, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = gold.withValues(alpha: .65 * (1 - t)));
+      }
+    }
+
+    final scale = .35 + .65 * _stage(300, 1200, curve: Curves.easeOutBack);
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.scale(scale);
+    canvas.drawCircle(Offset.zero, 44, Paint()..color = gold);
+
+    final check = Path()..moveTo(-15, 0)..lineTo(-5, 10)..lineTo(15, -11);
+    final metric = check.computeMetrics().first;
+    final draw = _stage(950, 800);
+    if (draw > 0) {
+      canvas.drawPath(metric.extractPath(0, metric.length * draw), Paint()
+        ..color = forest
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4.5
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _WelcomeMarkPainter oldDelegate) =>
+      oldDelegate.progress != progress;
 }

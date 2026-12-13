@@ -37,7 +37,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |
 | A02 | DRAFT — lifecycle/startup and debug hot reload refinements; retest NEXT | splash_screen.dart | first launch, hot restart, debug hot reload on splash, return from onboarding; drawing/ripple/bubble/CTA; no replay button |
 | A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen scenic zoom, gradient, Kalam badge/trail, lower copy, gold CTA; back/skip |
-| A04 | DRAFT — rebuilt against original cinematic source | room_tour_intro_screen.dart | centered editorial title, forest background, 8s photo zoom and angle panning, orbit, Window/Bed/Room, gold CTA; photo-angle preview only |
+| A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 8s zoom, orbit, gold CTA; photo-angle preview only |
 | A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass, Get started |
 | A06 | DRAFT | login_screen.dart | email/password validation; mock Google; no role selector |
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |

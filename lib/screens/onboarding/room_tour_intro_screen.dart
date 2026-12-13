@@ -13,7 +13,7 @@ class RoomTourIntroScreen extends StatefulWidget {
 
 class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
   static const _labels = ['Window', 'Bed', 'Room'];
-  static const _positions = [-.64, .14, .82];
+  static const _photos = ['room-window.jpg', 'room-bed.jpg', 'room-360.jpg'];
   int _angle = 1;
 
   void _select(int index) => setState(() => _angle = index.clamp(0, 2).toInt());
@@ -60,14 +60,14 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
                             final velocity = details.primaryVelocity ?? 0;
                             if (velocity != 0) _select(_angle + (velocity < 0 ? 1 : -1));
                           },
-                          child: TweenAnimationBuilder<Alignment>(
-                            tween: AlignmentTween(begin: const Alignment(.14, 0),
-                                end: Alignment(_positions[_angle], 0)),
+                          child: AnimatedSwitcher(
                             duration: MediaQuery.disableAnimationsOf(context)
-                                ? Duration.zero : const Duration(milliseconds: 1050),
-                            curve: Curves.easeOutCubic,
-                            builder: (_, alignment, _) => CinemaPhoto(
-                              'room-360.jpg', alignment: alignment,
+                                ? Duration.zero : const Duration(milliseconds: 350),
+                            switchInCurve: Curves.easeInOut,
+                            switchOutCurve: Curves.easeInOut,
+                            child: CinemaPhoto(
+                              _photos[_angle],
+                              key: ValueKey(_photos[_angle]),
                               duration: const Duration(seconds: 8),
                             ),
                           ),
@@ -103,11 +103,12 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
                     label: Text(_labels[index]), selected: _angle == index,
                     showCheckmark: false,
                     onSelected: (_) => _select(index),
-                    selectedColor: warm, backgroundColor: Colors.transparent,
-                    side: BorderSide(color: _angle == index ? warm : mist.withValues(alpha: .36)),
+                    selectedColor: warm, backgroundColor: mist,
+                    color: WidgetStatePropertyAll(_angle == index ? warm : mist),
+                    side: BorderSide(color: _angle == index ? warm : mist),
                     shape: const StadiumBorder(),
                     labelStyle: TextStyle(fontSize: 12,
-                      color: _angle == index ? forest : mist,
+                      color: Colors.black,
                       fontWeight: _angle == index ? FontWeight.w700 : FontWeight.w500),
                     labelPadding: const EdgeInsets.symmetric(horizontal: 5),
                     padding: const EdgeInsets.symmetric(horizontal: 3),

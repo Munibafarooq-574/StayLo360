@@ -4,6 +4,7 @@ import 'package:staylo360/core/theme.dart';
 import 'package:staylo360/screens/splash_screen.dart';
 import 'package:staylo360/screens/onboarding/discover_screen.dart';
 import 'package:staylo360/screens/onboarding/room_tour_intro_screen.dart';
+import 'package:staylo360/screens/onboarding/onboard_base.dart';
 import 'package:staylo360/screens/onboarding/booking_intro_screen.dart';
 import 'package:staylo360/core/flow.dart';
 
@@ -82,12 +83,30 @@ void main(){
       await tester.pumpWidget(scene(RoomTourIntroScreen(flow)));
       await tester.pump();
       expect(find.text('Look inside\nbefore you book.'), findsOneWidget);
-      expect(find.text('Window'), findsOneWidget);
-      expect(find.text('Room'), findsOneWidget);
-      await tester.tap(find.text('Window'));
-      await tester.pump();
-      expect(tester.widget<ChoiceChip>(
-          find.widgetWithText(ChoiceChip, 'Window')).selected, isTrue);
+      ChoiceChip chip(String label) => tester.widget<ChoiceChip>(
+          find.widgetWithText(ChoiceChip, label));
+      void expectAngle(String label, String file) {
+        expect(find.byType(CinemaPhoto), findsOneWidget);
+        expect(tester.widget<CinemaPhoto>(find.byType(CinemaPhoto)).file, file);
+        for (final name in ['Window', 'Bed', 'Room']) {
+          final control = chip(name);
+          expect(control.selected, name == label);
+          expect(control.labelStyle?.color, Colors.black);
+          expect(control.color?.resolve(
+              name == label ? {WidgetState.selected} : <WidgetState>{}),
+              name == label ? warm : mist);
+        }
+      }
+      expectAngle('Bed', 'room-bed.jpg');
+      for (final angle in [
+        ('Window', 'room-window.jpg'),
+        ('Room', 'room-360.jpg'),
+        ('Bed', 'room-bed.jpg'),
+      ]) {
+        await tester.tap(find.text(angle.$1));
+        await tester.pumpAndSettle();
+        expectAngle(angle.$1, angle.$2);
+      }
       await tester.tap(find.text('Continue'));
       expect(flow.page, PageId.bookingIntro);
       expect(tester.takeException(), isNull);

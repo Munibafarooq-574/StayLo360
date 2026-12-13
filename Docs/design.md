@@ -78,6 +78,7 @@ Maintain readable contrast. Avoid using editorial serif for entire form or dashb
 | RoundBack | widgets/motion.dart | round back control for dark headers |
 | AuthShell | widgets/auth_widgets.dart | scenic header and scroll form sheet |
 | LabeledField | widgets/auth_widgets.dart | label, TextFormField, password visibility, validation |
+| PasswordChecklist | widgets/auth_widgets.dart | one red, actionable message for the first missing new-password rule; hidden when valid; allow text to wrap for accessibility |
 | DemoNote | widgets/auth_widgets.dart | concise frontend-only note |
 | GoogleButton | widgets/auth_widgets.dart | mock provider CTA |
 | OrDivider | widgets/auth_widgets.dart | separator for alternative auth |

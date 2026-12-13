@@ -94,8 +94,9 @@ void main() {
     await tester.pump();
     expect(_enabled(tester, 'Create account'), isFalse);
     expect(find.text('+92'), findsOneWidget);
-    expect(tester.widget<Text>(find.text('One special character')).style?.color,
+    expect(tester.widget<Text>(find.text('Use at least 8 characters.')).style?.color,
       validationError);
+    expect(find.text('Add one special character.'), findsNothing);
     await _enter(tester, 'signup-name', 'Demo Traveller');
     await _enter(tester, 'signup-email', 'demo@example.com');
     await _enter(tester, 'signup-phone', '1001234567');
@@ -103,10 +104,15 @@ void main() {
     await _enter(tester, 'signup-confirm', 'weak');
     expect(_enabled(tester, 'Create account'), isFalse);
     await _enter(tester, 'signup-phone', '3001234567');
+    await _enter(tester, 'signup-password', 'demo123!');
+    expect(find.text('Add one uppercase letter.'), findsOneWidget);
+    expect(find.text('Use at least 8 characters.'), findsNothing);
+    await _enter(tester, 'signup-password', 'Demo1234');
+    expect(find.text('Add one special character.'), findsOneWidget);
     await _enter(tester, 'signup-password', 'Demo123!');
     expect(find.text('Passwords do not match'), findsOneWidget);
-    expect(tester.widget<Text>(find.text('One special character')).style?.color,
-      validationSuccess);
+    expect(find.text('Add one special character.'), findsNothing);
+    expect(find.text('Password requirements'), findsNothing);
     expect(_enabled(tester, 'Create account'), isFalse);
     await _enter(tester, 'signup-confirm', 'Demo123!');
     expect(_enabled(tester, 'Create account'), isTrue);
@@ -158,7 +164,12 @@ void main() {
     await tester.pumpWidget(_scene(ResetPasswordScreen(flow)));
     await tester.pump();
     expect(_enabled(tester, 'Reset password'), isFalse);
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
+    await _enter(tester, 'reset-password', 'Demo1234');
+    expect(find.text('Add one special character.'), findsOneWidget);
+    expect(find.text('Use at least 8 characters.'), findsNothing);
     await _enter(tester, 'reset-password', 'Demo123!');
+    expect(find.text('Add one special character.'), findsNothing);
     await _enter(tester, 'reset-confirm', 'Wrong123!');
     expect(_enabled(tester, 'Reset password'), isFalse);
     await _enter(tester, 'reset-confirm', 'Demo123!');

@@ -64,9 +64,18 @@ enum PasswordRule {
 
 String? passwordCheck(String? value) {
   final password = value ?? '';
-  return PasswordRule.values.every((rule) => rule.matches(password)) &&
-      !RegExp(r'\s').hasMatch(password)
-      ? null : 'Meet every requirement; no spaces';
+  for (final rule in PasswordRule.values) {
+    if (!rule.matches(password)) {
+      return switch (rule) {
+        PasswordRule.length => 'Use at least 8 characters.',
+        PasswordRule.uppercase => 'Add one uppercase letter.',
+        PasswordRule.lowercase => 'Add one lowercase letter.',
+        PasswordRule.number => 'Add one number.',
+        PasswordRule.special => 'Add one special character.',
+      };
+    }
+  }
+  return RegExp(r'\s').hasMatch(password) ? 'Spaces are not allowed.' : null;
 }
 
 String? confirmPasswordCheck(String? value, String password) {

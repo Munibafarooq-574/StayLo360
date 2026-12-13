@@ -29,6 +29,12 @@ void main() {
       'NoNumber!', 'NoSymbol1', 'Demo 123!']) {
       expect(passwordCheck(password), isNotNull, reason: password);
     }
+    expect(passwordCheck(''), 'Use at least 8 characters.');
+    expect(passwordCheck('lowercase1!'), 'Add one uppercase letter.');
+    expect(passwordCheck('UPPERCASE1!'), 'Add one lowercase letter.');
+    expect(passwordCheck('NoNumber!'), 'Add one number.');
+    expect(passwordCheck('NoSymbol1'), 'Add one special character.');
+    expect(passwordCheck('Demo 123!'), 'Spaces are not allowed.');
     expect(passwordCheck('Demo123!'), isNull);
     expect(PasswordRule.values.every((rule) => rule.matches('Demo123!')), isTrue);
     expect(confirmPasswordCheck('Demo123?', 'Demo123!'), isNotNull);

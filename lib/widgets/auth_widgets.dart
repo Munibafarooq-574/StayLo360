@@ -177,32 +177,27 @@ class _LabeledFieldState extends State<LabeledField> {
   );
 }
 
+/// Show just the first unmet rule, clearing the message once valid.
 class PasswordChecklist extends StatelessWidget {
   final String password;
   const PasswordChecklist(this.password, {super.key});
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 15),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Password requirements', style: TextStyle(
-        color: forest, fontSize: 12, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 6),
-      for (final rule in PasswordRule.values)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(children: [
-            Icon(rule.matches(password) ? Icons.check_circle_outline : Icons.cancel_outlined,
-              color: rule.matches(password) ? validationSuccess : validationError, size: 16),
-            const SizedBox(width: 7),
-            Expanded(child: Text(rule.label, style: TextStyle(fontSize: 12,
-              color: rule.matches(password) ? validationSuccess : validationError))),
-          ]),
+  Widget build(BuildContext context) {
+    final message = passwordCheck(password);
+    if (message == null) return const SizedBox.shrink();
+
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Text(
+          message,
+          style: const TextStyle(color: validationError, fontSize: 12),
         ),
-      if (RegExp(r'\s').hasMatch(password))
-        const Text('Spaces are not allowed', style: TextStyle(
-          color: validationError, fontSize: 12)),
-    ]),
-  );
+      ),
+    );
+  }
 }
 
 class DemoNote extends StatelessWidget {

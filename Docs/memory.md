@@ -1,5 +1,5 @@
 # StayLo 360° — Persistent Development Memory
-**Last documented:** 13 December 2026 • **Current checkpoint:** S04 analyzer PASS, S05 flow tests PASS, S07 Android build/install and splash screenshot observed on previous baseline; A02–A05 source refinements; six tests PASS before final syntax cleanup, analyzer PASS after local syntax cleanup; user screenshot on revised A04 confirmed layout but invisible unselected labels and reported insufficient angle change; A04 targeted correction drafted; updated verification pending.
+**Last documented:** 13 December 2026 • **Current checkpoint:** user-authorized auth validation and responsive-layout source refinements drafted after Android login/signup feedback; latest analyzer/tests/device verification pending. Earlier A02–A05 visual retest still pending.
 This file is the handoff for a new AI session or human collaborator. Update after every meaningful task. Do not mark progress based solely on plans or screenshots from the web.
 
 ## 1. Read on every new session
@@ -33,7 +33,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 - Live prototype: https://staylo360-partner-registration.cuddlycamel5.chatgpt.site
 - Existing source files and classes detailed in architecture.md/design.md. There are 18 pre-dashboard route-level screens drafted (4 splash/onboarding, 8 authentication, 6 partner verification) and two dashboard route placeholders using DashboardBoundaryScreen. Original web source includes mock traveller and partner screens that are not native yet.
 - Current controllers: FlowController in lib/core/flow.dart, PageId/Role enums, in-memory role map/draft/status, default OTP 246810, resend displays new code, demo preapproved partner@example.com (arbitrary 8+ character dummy password). Current UI uses a mock Google path and sample docs, no real authentication.
-- Three controller test cases passed on the previous S04 baseline: traveller signup, partner approval route, recovery OTP. No runtime widget test suite run yet.
+- Three controller test cases passed on the previous S04 baseline: traveller signup, partner approval route, recovery OTP. Six tests passed on cb3b6a9 before the final analyzer syntax cleanup. New auth and responsive tests authored but not yet run.
 
 ## 4. Actual progress
 | Measure | Result |
@@ -45,7 +45,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 | Initial pre-dashboard static integrity | Dart source imports/bracket basic checks passed previously; not equivalent to analyze |
 | Original website JS check | node --check app.js passed previously |
 | Both archives | ZIP integrity passed previously |
-| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. User pulled cb3b6a9: analyze 1 info (6.8s), six tests PASS (9s); after local null-aware element fix, analyze zero issues (5.1s). Final revision test re-run and Android visual retest pending; Chrome NOT RUN. |
+| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. User pulled cb3b6a9: analyze 1 info (6.8s), six tests PASS (9s); after local null-aware element fix, analyze zero issues (5.1s). Latest revision analyzer/test and Android visual retest pending; Chrome NOT RUN. Auth changes add 3 unit and 11 widget tests (20 total expected), not verified. |
 | Documentation | six files present in Docs/; task and memory updated for S02 baseline import; remaining features unchanged |
 
 ## 5. Known issues / risks
@@ -58,7 +58,13 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 - Potential UX/technical checks pending: Android back, route guards, text scale/keyboard overflow, reduced motion, focus/semantics, validator consistency, shared token extraction. Do not assert these issues were observed in a run; they are required QA.
 - Previous local pull/build confirmed by user terminal. Local Git status after testing and new A02 pull not yet inspected.
 
-## 6. NEXT TASK — A02–A05 retest (do not skip)
+## 6. NEXT TASK — A06/A08/A09/A11/A12/A24 local verification (do not skip)
+User explicitly approved grouped refinements after supplying login/signup screenshots showing premature red errors, single-colour Google mark and signup header overflowing by 6 pixels (R04 exception). Remote main prior to changes: a859a96.
+- Added shared core/validation.dart and PasswordChecklist, eye toggles and form-state gating. Login requires valid email syntax and existing 8+ password rule; signup requires name, email syntax, fixed +92 mobile with 10 digits starting 3, password rules (8+, upper, lower, number, special; no whitespace), and identical confirmation. Format checks do not verify identity or active phone/email ownership. Forgot/reset and demo OTP use consistent gating. Google mark reused from archived prototype; no third-party dependency added. No backend, credentials storage, live emails or actual Google auth.
+- Content-sized auth/partner headers and scrollable form shells address fixed-height overflow and keyboard; splash, room-tour controls and dashboard placeholders get layout-only fallback. Existing colours, imagery, animation identity and flow preserved. New tests cover input rules, OTP, recovery, and current routes at several viewports/text scales. Static delimiter checks only; Flutter/Dart unavailable here. Do not claim all devices or tests pass.
+- Next: stop debug session, check status and pull approved main, run flutter analyze, flutter test and Android run (commands below). Verify login and signup (valid/invalid fields, eyes, password checklist, +92, Google demo), OTP/recovery, keyboard/scroll and partner forms. Then complete previous A02–A05 device retest before new dashboard work.
+
+### Outstanding A02–A05 retest context
 User supplied six screenshots: images 1–3 approved web prototype, images 4–6 prior native implementation; reported splash animated correctly only when returning from onboarding, and native onboarding did not match. User explicitly authorized grouped A02–A05 fixes on main (R04 exception). Preserve previous web prototype and original assets, do not restore manual Replay control (prior R18 exception).
 - Reference: original saved partner-registration web prototype app.js cinematicOnboarding and style.css cinematic scene/booking-pass animations. Native changes use same copy, image assets, layout proportions and approximate motion timings. Georgia/Inter aren't bundled in the existing Flutter project; retain native serif/Roboto fallback, so exact pixel parity is not verified.
 - A02: defer timeline until photo/wordmark precache and a rendered frame, pause when activity not resumed and restart correctly on recreated splash; debug reassemble resets controllers, so hot reload on visible splash replays. Honor reduced motion. Cause is a plausible startup lifecycle/timing issue, not confirmed by a trace.
@@ -93,6 +99,8 @@ flutter run -d RR8M603D9HA
 | 2026-12-13 | A02–A05 analyzer cleanup | User terminal: 1 info use_null_aware_elements at onboard_base.dart:45; six tests passed; user manually replaced conditional list element with ?background; re-analyze No issues found (5.1s). Mirrored same one-line fix on approved main; final revision tests and visual QA pending. | A02–A05 device retest |
 
 | 2026-12-13 | A04 angle selector correction | User screenshot shows invisible Window/Room text and reports no visible angle change. Approved targeted chip colors and photo switching only; expanded existing three responsive tests to verify all selected states, colors and file mappings. New tests/analyzer/device retest NOT RUN in execution workspace (Flutter/Dart unavailable). | A04 device retest, then remaining A02–A05 QA |
+
+| 2026-12-13 | A06/A08/A09/A11/A12/A24 | User-approved grouped auth and responsive fixes; validation rules, disabled CTA, icon, eye controls, password checklist, OTP/recovery and scroll fallback drafted. Added 14 tests; SDK unavailable so analyzer/tests/device NOT RUN. | Pull, analyze, test and Android QA, then remaining A02–A05 retest |
 
 ## 8. Update template (append after each task)
 ```markdown

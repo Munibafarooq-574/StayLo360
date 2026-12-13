@@ -55,12 +55,14 @@ class EditorialTitle extends StatelessWidget {
 }
 class GoldButton extends StatelessWidget {
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final bool dark;
   const GoldButton(this.label, this.onPressed, {super.key, this.dark = false});
-  @override Widget build(BuildContext context) => SizedBox(width: double.infinity, height: 49,
+  @override Widget build(BuildContext context) => SizedBox(width: double.infinity,
     child: FilledButton(onPressed: onPressed, style: FilledButton.styleFrom(
       backgroundColor: dark ? forest : gold, foregroundColor: dark ? Colors.white : forest,
+      disabledBackgroundColor: sage, disabledForegroundColor: muted,
+      minimumSize: const Size(0, 49), padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       shape: const StadiumBorder(), textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
       child: Text(label, textAlign: TextAlign.center)));
 }

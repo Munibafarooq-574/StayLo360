@@ -11,22 +11,67 @@ class PartnerShell extends StatelessWidget {
  final Widget body;
  final VoidCallback onNext;
  const PartnerShell({super.key,required this.flow,required this.step,required this.back,required this.title,required this.subtitle,required this.body,required this.onNext,this.button='Continue'});
- @override Widget build(BuildContext context)=>Scaffold(backgroundColor:forest,body:SafeArea(child:Column(children:[
- SizedBox(height:168,child:Stack(fit:StackFit.expand,children:[
- const ZoomPhoto('swat-lodge.jpg'),Container(color:forest.withValues(alpha: .83)),
- Padding(padding:const EdgeInsets.fromLTRB(22,8,22,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
- Row(children:[RoundBack(()=>flow.go(back)),const Expanded(child:Center(child:Brand())),const SizedBox(width:40)]),
- Row(children:List.generate(4,(i)=>Expanded(child:Container(height:4,margin:const EdgeInsets.only(right:5),decoration:BoxDecoration(color:i<=step?gold:Colors.white24,borderRadius:BorderRadius.circular(3)))))),
- const SizedBox(height:9),Text('PROPERTY SETUP · STEP ${step+1} OF 4',style:const TextStyle(color:warm,fontSize:10,letterSpacing:1.3,fontWeight:FontWeight.bold)),
- const SizedBox(height:4),Text(title,style:const TextStyle(color:mist,fontFamily:'serif',fontSize:29,height:1.05)),
- Text(subtitle,style:const TextStyle(color:mist,fontSize:11),maxLines:2),
- ]))
- ])),
- Expanded(child:Container(decoration:const BoxDecoration(color:mist,borderRadius:BorderRadius.vertical(top:Radius.circular(24))),child:Column(children:[
- Expanded(child:SingleChildScrollView(padding:const EdgeInsets.all(21),child:Rise(child:body))),
- Padding(padding:const EdgeInsets.fromLTRB(22,10,22,16),child:GoldButton(button,onNext,dark:true))
- ])))
- ])));
+ @override
+ Widget build(BuildContext context) {
+   final reduced = MediaQuery.disableAnimationsOf(context);
+   return Scaffold(
+     resizeToAvoidBottomInset: true, backgroundColor: forest,
+     body: SafeArea(child: CustomScrollView(
+       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+       slivers: [
+         SliverToBoxAdapter(child: Stack(children: [
+           Positioned.fill(child: reduced
+               ? Image.asset('${assets}swat-lodge.jpg', fit: BoxFit.cover)
+               : const ZoomPhoto('swat-lodge.jpg')),
+           Positioned.fill(child: ColoredBox(color: forest.withValues(alpha: .83))),
+           Center(child: ConstrainedBox(
+             constraints: const BoxConstraints(maxWidth: 560),
+             child: Padding(padding: const EdgeInsets.fromLTRB(22, 8, 22, 12),
+               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                 Row(children: [
+                   RoundBack(() => flow.go(back)),
+                   const Expanded(child: Center(child: Brand())),
+                   const SizedBox(width: 48),
+                 ]),
+                 Row(children: List.generate(4, (index) => Expanded(
+                   child: Container(height: 4, margin: const EdgeInsets.only(right: 5),
+                     decoration: BoxDecoration(color: index <= step ? gold : Colors.white24,
+                       borderRadius: BorderRadius.circular(3))),
+                 ))),
+                 const SizedBox(height: 9),
+                 Text('PROPERTY SETUP · STEP ${step + 1} OF 4',
+                   style: const TextStyle(color: warm, fontSize: 10,
+                     letterSpacing: 1.3, fontWeight: FontWeight.bold)),
+                 const SizedBox(height: 4),
+                 Text(title, style: const TextStyle(
+                   color: mist, fontFamily: 'serif', fontSize: 29, height: 1.05)),
+                 const SizedBox(height: 5),
+                 Text(subtitle, style: const TextStyle(color: mist, fontSize: 12)),
+               ]),
+             ),
+           )),
+         ])),
+         SliverFillRemaining(hasScrollBody: false,
+           child: Container(width: double.infinity,
+             decoration: const BoxDecoration(color: mist,
+               borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+             child: Center(child: ConstrainedBox(
+               constraints: const BoxConstraints(maxWidth: 560),
+               child: Padding(padding: const EdgeInsets.fromLTRB(21, 18, 21, 16),
+                 child: Column(mainAxisSize: MainAxisSize.min, children: [
+                   reduced ? body : Rise(child: body),
+                   const SizedBox(height: 16),
+                   GoldButton(button, onNext, dark: true),
+                 ]),
+               ),
+             )),
+           ),
+         ),
+       ],
+     )),
+   );
+ }
+
 }
 class PropertyDropdown extends StatelessWidget{
  final String label,initial;

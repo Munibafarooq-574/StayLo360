@@ -32,8 +32,10 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
         first: 'Look inside\nbefore you ', emphasis: 'book.',
         inlineEmphasis: true, centered: true),
       Expanded(child: LayoutBuilder(builder: (context, bounds) {
+        final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+        final controlsSpace = 74.0 + 88 * math.max(0.0, scale - 1);
         final diameter = math.min(278.0, math.min(
-          bounds.maxWidth * .84, math.max(96.0, bounds.maxHeight - 74),
+          bounds.maxWidth * .84, math.max(96.0, bounds.maxHeight - controlsSpace),
         ));
         return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           CinemaReveal(

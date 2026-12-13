@@ -1,0 +1,39 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:staylo360/core/validation.dart';
+
+void main() {
+  test('Email syntax rejects malformed addresses', () {
+    for (final email in [
+      '', 'name', 'name@', 'name@example', 'a@-example.com',
+      'a..b@example.com', '.name@example.com', 'a@example..com',
+      'name @example.com', 'name@example.c',
+    ]) {
+      expect(emailCheck(email), isNotNull, reason: email);
+    }
+    expect(emailCheck(' demo+stay@example.com '), isNull);
+    expect(emailCheck('name@hotel.example.pk'), isNull);
+  });
+
+  test('Pakistan national mobile number uses fixed +92 and ten digits', () {
+    for (final phone in ['', '1234567890', '03001234567', '300123456',
+      '30012345678', '300abc4567', '+923001234567']) {
+      expect(pakistanMobileCheck(phone), isNotNull, reason: phone);
+    }
+    expect(pakistanMobileCheck('3001234567'), isNull);
+    expect(mobileNationalNumber('+92 300 1234567'), '3001234567');
+    expect(mobileNationalNumber('03001234567'), '3001234567');
+  });
+
+  test('New passwords meet all five rules and exact confirmation', () {
+    for (final password in ['', 'Aa1!', 'lowercase1!', 'UPPERCASE1!',
+      'NoNumber!', 'NoSymbol1', 'Demo 123!']) {
+      expect(passwordCheck(password), isNotNull, reason: password);
+    }
+    expect(passwordCheck('Demo123!'), isNull);
+    expect(PasswordRule.values.every((rule) => rule.matches('Demo123!')), isTrue);
+    expect(confirmPasswordCheck('Demo123?', 'Demo123!'), isNotNull);
+    expect(confirmPasswordCheck('Demo123!', 'Demo123!'), isNull);
+    expect(loginPasswordCheck(''), isNotNull);
+    expect(loginPasswordCheck('dummypass'), isNull);
+  });
+}

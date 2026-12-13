@@ -18,7 +18,7 @@
 | Total | 48 | 18 | 30 | 0 |
 A shared tour counts once. Two dashboard placeholder routes share one file and do not count as real dashboards. **18/48 = 37.5% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
-## P0 — establish working baseline (current next step: A02–A05 device retest)
+## P0 — establish working baseline (current next step: auth/responsive local verification, then remaining A02–A05 retest)
 S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; main tree inspected at fd16efe, six Docs files present and starter app/test only. S02 imports 26 Dart files, 8 exact original images, replaces starter test with three flow tests, merges only asset declaration in existing pubspec. Static import and image hashes checked; Flutter runtime/analyzer/test not run (SDK unavailable in working environment). User pulled 7b7ab9f and S03 passed. First analyzer run (5.5s): 0 errors, 0 warnings, 41 infos. S04 applies targeted fixes to 26 lib Dart files: material_ui imports (foundation for controller), 7 opacity calls, 3 braces, 3 interpolations, 1 unused-parameter name, 1 dropdown initialValue. No new package or UI change. User subsequently pulled e744f7b: flutter analyze reported No issues found (8.1s); flutter test reported +3 All tests passed (9s). Android NDK installed manually; APK built and installed on Samsung SM A505F (Android 11), splash screenshot supplied. Chrome preview not run. User explicitly requested A02 removal of manual replay before further QA.
 | ID | Status | One small action | Acceptance / evidence |
 |---|---|---|---|
@@ -31,7 +31,7 @@ S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; ma
 | S07 | PASS — device detected, APK built/installed, splash shown; full UI QA pending | Confirm device availability and Android launch when possible | flutter devices; Android rendering check or blocker recorded |
 
 ## P1 — pre-dashboard source already drafted; verify/refine individually
-Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0. User authorized grouped A02–A05 polish after providing six comparison screenshots. User pulled cb3b6a9: analyzer reported only one informational use_null_aware_elements lint (6.8s); all six tests passed (9s). User applied ?background locally and analyzer then passed with zero issues (5.1s). Re-run tests on final pulled revision, then compare native screenshots to the approved originals. No other screens modified.
+Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0. User authorized grouped A02–A05 polish after providing six comparison screenshots. User pulled cb3b6a9: analyzer reported only one informational use_null_aware_elements lint (6.8s); all six tests passed (9s). User applied ?background locally and analyzer then passed with zero issues (5.1s). Re-run tests on final pulled revision, then compare native screenshots to the approved originals. No other screens modified in that prior change. User subsequently authorized grouped A06/A08/A09/A11/A12/A24 frontend-only refinements based on login/signup device feedback (R04 exception). New reusable validation/checklist and responsive shells; three validator and eleven widget tests authored; not run in workspace. Next: pull, analyze, test, Android QA, then resume pending A02–A05 checks.
 | ID | Status | Screen / item | Acceptance / evidence |
 |---|---|---|---|
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |
@@ -39,13 +39,13 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen scenic zoom, gradient, Kalam badge/trail, lower copy, gold CTA; back/skip |
 | A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 8s zoom, orbit, gold CTA; photo-angle preview only |
 | A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass, Get started |
-| A06 | DRAFT | login_screen.dart | email/password validation; mock Google; no role selector |
+| A06 | DRAFT — refined | login_screen.dart | valid email and nonempty 8+ password, live gating, eye toggle, four-colour mock Google; no role selector |
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |
-| A08 | DRAFT | signup_screen.dart | name/email/phone/password/confirm match; mock Google |
-| A09 | DRAFT | otp_screen.dart | six cells, wrong code error, resend and context-specific navigation |
+| A08 | DRAFT — refined | signup_screen.dart | required name, email syntax, fixed +92 with 10 national digits starting 3, 8+ characters/uppercase/lowercase/digit/special/no whitespace, live checklist, confirmation match, eye toggles, disabled until valid; mock Google |
+| A09 | DRAFT — refined | otp_screen.dart | six numeric cells, disabled until complete, wrong code error, resend clears, context-specific navigation; demo only |
 | A10 | DRAFT | account_verified_screen.dart | correct role next page |
-| A11 | DRAFT | forgot_password_screen.dart | valid email -> recovery OTP |
-| A12 | DRAFT | reset_password_screen.dart | password confirmation match |
+| A11 | DRAFT — refined | forgot_password_screen.dart | valid email -> recovery OTP |
+| A12 | DRAFT — refined | reset_password_screen.dart | same password checklist, confirmation match, disabled until valid |
 | A13 | DRAFT | password_updated_screen.dart | mock success -> login |
 | A14 | DRAFT | property_screen.dart | name/type/positive room count validation |
 | A15 | DRAFT | address_screen.dart | region/city/address/business phone validation |
@@ -57,7 +57,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A21 | TODO | Audit system back and role guards | prevents bypass/incorrect role; added flow tests |
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
-| A24 | TODO | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | 360/390/430 widths; keyboard visible; accessibility |
+| A24 | DRAFT — shared responsive layouts refined | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix authored for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; runtime pending |
 | A25 | TODO | Run all pre-dashboard flow widget tests | traveller, partner, reset, Google mock and invalid inputs pass |
 
 ## P2 — models and shared building blocks

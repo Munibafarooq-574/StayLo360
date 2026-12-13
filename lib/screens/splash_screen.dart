@@ -116,7 +116,12 @@ class _SplashScreenState extends State<SplashScreen>
       else
         const ZoomPhoto('swat-lodge.jpg'),
       DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest,forest.withValues(alpha: .75),forest.withValues(alpha: .30),forest],stops:const [0,.26,.65,1]))),
-      SafeArea(child:Padding(padding:const EdgeInsets.fromLTRB(24,27,24,16),child:AnimatedBuilder(
+      SafeArea(child:LayoutBuilder(builder:(context,bounds) {
+        final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final minHeight = 430.0 + 130 * math.max(0.0, scale - 1);
+        return SingleChildScrollView(child:SizedBox(
+          height:math.max(bounds.maxHeight,minHeight),
+          child:Padding(padding:const EdgeInsets.fromLTRB(24,27,24,16),child:AnimatedBuilder(
         animation:Listenable.merge([timeline,ripple]),builder:(_,_) {
           final t=_reducedMotion ? 1.0 : timeline.value;final a=part(t,.53,.84);final b=part(t,.58,.88);
           return Column(children:[
@@ -130,16 +135,17 @@ class _SplashScreenState extends State<SplashScreen>
                 Opacity(opacity:part(t,.53,.60),child:Transform.translate(offset:Offset(-340*(1-Curves.easeOutBack.transform(a)),0),child:Image.asset('${assets}staylo-name.webp',fit:BoxFit.contain))),
                 Opacity(opacity:part(t,.58,.65),child:Transform.translate(offset:Offset(340*(1-Curves.easeOutBack.transform(b)),0),child:Image.asset('${assets}staylo-degree.webp',fit:BoxFit.contain))),
               ])),
-              Opacity(opacity:part(t,.8,1),child:const Text('See it. Book it. Live it.',style:TextStyle(color:mist,fontSize:16))),
+              Opacity(opacity:part(t,.8,1),child:const Text('See it. Book it. Live it.',textAlign:TextAlign.center,style:TextStyle(color:mist,fontSize:16))),
             ]))),
             Opacity(opacity:part(t,.84,1),child:IgnorePointer(ignoring:t<.84,child:Column(children:[
               GoldButton('Explore StayLo',()=>widget.flow.go(PageId.discover)),
               const SizedBox(height:16),
-              const Text('Made for Pakistan. Inspired by Swat.',style:TextStyle(color:mist,fontSize:11))
+              const Text('Made for Pakistan. Inspired by Swat.',textAlign:TextAlign.center,style:TextStyle(color:mist,fontSize:11))
             ])))
           ]);
         },
-      ))),
+      ))));
+      })),
     ]));
 }
 class _MarkPainter extends CustomPainter {

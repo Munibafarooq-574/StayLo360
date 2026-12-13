@@ -7,6 +7,8 @@ const ink = Color(0xFF1C2926);
 const muted = Color(0xFF687D71);
 const sage = Color(0xFFE4EEE3);
 const warm = Color(0xFFF1C879);
+const validationError = Color(0xFFB42318);
+const validationSuccess = Color(0xFF226B4A);
 const assets = 'assets/images/';
 ThemeData stayLoTheme() {
   final scheme = ColorScheme.fromSeed(seedColor: forest, primary: forest, secondary: gold, surface: mist);

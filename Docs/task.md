@@ -4,7 +4,7 @@
 ## Status key
 - [x] DRAFT = source written / inspected structurally; **not verified** at runtime.
 - [ ] TODO = not implemented. BLOCKED = reason noted. VERIFIED = locally analyzed, tested and relevant visual/interaction checks actually passed.
-- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. User-local d34acaf: analyzer PASS (2.8s), tests 14 pass / 6 fail (11s); all failures were responsive matrix cases. Device visual checks pending; no fully verified Flutter screen yet.
+- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. User-local d34acaf: analyzer PASS (2.8s), tests 14 pass / 6 fail (11s); all failures were responsive matrix cases. User-local b70be40 analyzer FAIL (2.6s), one expected_token error in booking_intro_screen.dart:77:5; flutter test showed +3/-3 with two widget files failing compilation and a compiler exit, not a complete suite run. A05 one-bracket correction drafted; latest analyzer/tests/device pending. Device visual checks pending; no fully verified Flutter screen yet.
 
 ## Revised baseline progress (screen count, not project completion)
 | Area | Baseline target | Draft native real screens | Pending real screens | Verified |
@@ -38,7 +38,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A02 | DRAFT — lifecycle/startup and debug hot reload refinements; retest NEXT | splash_screen.dart | first launch, hot restart, debug hot reload on splash, return from onboarding; drawing/ripple/bubble/CTA; no replay button |
 | A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen 12s scenic zoom, gradient, 1600ms Kalam badge/trail reveal, 1400ms lower copy, gold CTA; back/skip |
 | A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 12s zoom, 1800ms circular reveal, 16s orbit, gold CTA; photo-angle preview only |
-| A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass (1800ms after stagger), Get started |
+| A05 | DRAFT — missing closing bracket corrected; retest NEXT | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass (1800ms after stagger), Get started |
 | A06 | DRAFT — refined | login_screen.dart | valid email and nonempty 8+ password, live gating, eye toggle, four-colour mock Google; no role selector |
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |
 | A08 | DRAFT — refined | signup_screen.dart | required name, email syntax, fixed +92 with 10 national digits starting 3, 8+ characters/uppercase/lowercase/digit/special/no whitespace, first missing rule only (one concise message, hidden when valid), confirmation match, eye toggles, disabled until valid; mock Google |

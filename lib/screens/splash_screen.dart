@@ -9,23 +9,121 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen(this.flow,{super.key});
   @override State<SplashScreen> createState()=>_SplashScreenState();
 }
-class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
-  late final AnimationController timeline=AnimationController(vsync:this,duration:const Duration(milliseconds:4000))..forward();
-  late final AnimationController ripple=AnimationController(vsync:this,duration:const Duration(seconds:3))..repeat();
-  @override void dispose(){timeline.dispose();ripple.dispose();super.dispose();}
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin, WidgetsBindingObserver {
+  late final AnimationController timeline = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 4000));
+  late final AnimationController ripple = AnimationController(
+    vsync: this, duration: const Duration(milliseconds: 2900));
+  bool _assetsReady = false;
+  bool _preparing = false;
+  bool _reducedMotion = false;
+  bool _visible = false;
+  // Start after the first rendered frame and after the image cache is warm.
+  // This prevents the timeline finishing while the Android activity is hidden.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _visible = WidgetsBinding.instance.lifecycleState == null ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    if (_reducedMotion != reduced) {
+      _reducedMotion = reduced;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (!reduced) timeline.reset();
+        _playWhenVisible();
+      });
+    }
+    if (!_preparing) {
+      _preparing = true;
+      _prepareAssets();
+    }
+  }
+
+  Future<void> _prepareAssets() async {
+    await Future.wait([
+      for (final file in ['swat-lodge.jpg', 'staylo-name.webp', 'staylo-degree.webp'])
+        precacheImage(AssetImage(assets + file), context),
+    ]);
+    if (!mounted) return;
+    _assetsReady = true;
+    // The callback is scheduled on an actual frame, even if the cache completed
+    // while the engine was otherwise idle.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _playWhenVisible();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  void _playWhenVisible() {
+    if (!_assetsReady || !_visible) return;
+    if (_reducedMotion) {
+      timeline.value = 1;
+      ripple.stop();
+      return;
+    }
+    if (!timeline.isCompleted && !timeline.isAnimating) timeline.forward();
+    if (!ripple.isAnimating) ripple.repeat();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _visible = state == AppLifecycleState.resumed;
+    if (_visible) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _playWhenVisible();
+      });
+      WidgetsBinding.instance.ensureVisualUpdate();
+    } else {
+      timeline.stop();
+      ripple.stop();
+    }
+  }
+
+  // reassemble is debug-only: replay when the developer hot reloads the splash,
+  // without adding a replay button or changing normal production navigation.
+  @override
+  void reassemble() {
+    super.reassemble();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      timeline.reset();
+      ripple.reset();
+      _playWhenVisible();
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    timeline.dispose();
+    ripple.dispose();
+    super.dispose();
+  }
   double part(double t,double a,double b)=>((t-a)/(b-a)).clamp(0.0,1.0).toDouble();
   @override Widget build(BuildContext context)=>Scaffold(backgroundColor:forest,
     body:Stack(fit:StackFit.expand,children:[
-      const ZoomPhoto('swat-lodge.jpg'),
+      if (_reducedMotion)
+        Image.asset('${assets}swat-lodge.jpg', fit: BoxFit.cover)
+      else
+        const ZoomPhoto('swat-lodge.jpg'),
       DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest,forest.withValues(alpha: .75),forest.withValues(alpha: .30),forest],stops:const [0,.26,.65,1]))),
       SafeArea(child:Padding(padding:const EdgeInsets.fromLTRB(24,27,24,16),child:AnimatedBuilder(
         animation:Listenable.merge([timeline,ripple]),builder:(_,_) {
-          final t=timeline.value;final a=part(t,.53,.84);final b=part(t,.58,.88);
+          final t=_reducedMotion ? 1.0 : timeline.value;final a=part(t,.53,.84);final b=part(t,.58,.88);
           return Column(children:[
             const Text('PAKISTAN • YOUR NEXT STAY',style:TextStyle(color:Color(0xFFD8E7DC),fontWeight:FontWeight.w700,fontSize:10,letterSpacing:2.1)),
             Expanded(child:Center(child:Column(mainAxisSize:MainAxisSize.min,children:[
               SizedBox(width:152,height:152,child:Stack(alignment:Alignment.center,children:[
-                for(int i=0;i<3;i++) if(t>.51) Builder(builder:(_){final phase=(ripple.value+i/3)%1;return Transform.scale(scale:.85+.5*phase,child:Opacity(opacity:.37*(1-phase),child:Container(width:126,height:126,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:warm)))));}),
+                for(int i=0;i<3;i++) if(t>.51 && !_reducedMotion) Builder(builder:(_){final phase=(ripple.value+i/3)%1;return Transform.scale(scale:.85+.5*phase,child:Opacity(opacity:.37*(1-phase),child:Container(width:126,height:126,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:warm)))));}),
                 CustomPaint(size:const Size(104,104),painter:_MarkPainter(t)),
               ])),
               SizedBox(width:320,height:108,child:Stack(fit:StackFit.expand,children:[
@@ -34,11 +132,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               ])),
               Opacity(opacity:part(t,.8,1),child:const Text('See it. Book it. Live it.',style:TextStyle(color:mist,fontSize:16))),
             ]))),
-            Opacity(opacity:part(t,.84,1),child:Column(children:[
+            Opacity(opacity:part(t,.84,1),child:IgnorePointer(ignoring:t<.84,child:Column(children:[
               GoldButton('Explore StayLo',()=>widget.flow.go(PageId.discover)),
               const SizedBox(height:16),
               const Text('Made for Pakistan. Inspired by Swat.',style:TextStyle(color:mist,fontSize:11))
-            ]))
+            ])))
           ]);
         },
       ))),

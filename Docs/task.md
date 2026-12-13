@@ -18,7 +18,7 @@
 | Total | 48 | 18 | 30 | 0 |
 A shared tour counts once. Two dashboard placeholder routes share one file and do not count as real dashboards. **18/48 = 37.5% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
-## P0 — establish working baseline (current next step: A02 targeted retest)
+## P0 — establish working baseline (current next step: A02–A05 device retest)
 S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; main tree inspected at fd16efe, six Docs files present and starter app/test only. S02 imports 26 Dart files, 8 exact original images, replaces starter test with three flow tests, merges only asset declaration in existing pubspec. Static import and image hashes checked; Flutter runtime/analyzer/test not run (SDK unavailable in working environment). User pulled 7b7ab9f and S03 passed. First analyzer run (5.5s): 0 errors, 0 warnings, 41 infos. S04 applies targeted fixes to 26 lib Dart files: material_ui imports (foundation for controller), 7 opacity calls, 3 braces, 3 interpolations, 1 unused-parameter name, 1 dropdown initialValue. No new package or UI change. User subsequently pulled e744f7b: flutter analyze reported No issues found (8.1s); flutter test reported +3 All tests passed (9s). Android NDK installed manually; APK built and installed on Samsung SM A505F (Android 11), splash screenshot supplied. Chrome preview not run. User explicitly requested A02 removal of manual replay before further QA.
 | ID | Status | One small action | Acceptance / evidence |
 |---|---|---|---|
@@ -31,14 +31,14 @@ S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; ma
 | S07 | PASS — device detected, APK built/installed, splash shown; full UI QA pending | Confirm device availability and Android launch when possible | flutter devices; Android rendering check or blocker recorded |
 
 ## P1 — pre-dashboard source already drafted; verify/refine individually
-Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0.
+Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0. User authorized grouped A02–A05 polish after providing six comparison screenshots. Re-run analyze and all tests (3 prior flow tests plus 3 added responsive widget tests; not run yet), then compare native screenshots to the approved originals. No other screens modified.
 | ID | Status | Screen / item | Acceptance / evidence |
 |---|---|---|---|
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |
-| A02 | DRAFT — manual replay removed by user request; retest NEXT | splash_screen.dart | startup drawing, ripple, left/right wordmark, no replay button, Explore CTA and footer; no clipping |
-| A03 | DRAFT | discover_screen.dart | scenic zoom, next/back/skip |
-| A04 | DRAFT | room_tour_intro_screen.dart | photo angle interaction and honest preview label |
-| A05 | DRAFT | booking_intro_screen.dart | attractive booking preview and Get started |
+| A02 | DRAFT — lifecycle/startup and debug hot reload refinements; retest NEXT | splash_screen.dart | first launch, hot restart, debug hot reload on splash, return from onboarding; drawing/ripple/bubble/CTA; no replay button |
+| A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen scenic zoom, gradient, Kalam badge/trail, lower copy, gold CTA; back/skip |
+| A04 | DRAFT — rebuilt against original cinematic source | room_tour_intro_screen.dart | centered editorial title, forest background, 8s photo zoom and angle panning, orbit, Window/Bed/Room, gold CTA; photo-angle preview only |
+| A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass, Get started |
 | A06 | DRAFT | login_screen.dart | email/password validation; mock Google; no role selector |
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |
 | A08 | DRAFT | signup_screen.dart | name/email/phone/password/confirm match; mock Google |

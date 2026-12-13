@@ -19,11 +19,12 @@ class ZoomPhoto extends StatefulWidget {
   final String file;
   final Alignment alignment;
   final BoxFit fit;
-  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover});
+  final Duration duration;
+  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover, this.duration = const Duration(seconds: 9)});
   @override State<ZoomPhoto> createState() => _ZoomPhotoState();
 }
 class _ZoomPhotoState extends State<ZoomPhoto> with SingleTickerProviderStateMixin {
-  late final AnimationController _zoom = AnimationController(vsync: this, duration: const Duration(seconds: 9))..repeat(reverse: true);
+  late final AnimationController _zoom = AnimationController(vsync: this, duration: widget.duration)..repeat(reverse: true);
   @override void dispose(){_zoom.dispose(); super.dispose();}
   @override Widget build(BuildContext context) => ClipRect(child: AnimatedBuilder(
     animation: _zoom,
@@ -38,13 +39,19 @@ class Brand extends StatelessWidget {
 }
 class EditorialTitle extends StatelessWidget {
   final String first, emphasis;
-  final double size;
-  const EditorialTitle(this.first, this.emphasis, {super.key, this.size = 35});
+  final double size, letterSpacing, lineHeight;
+  final bool inlineEmphasis;
+  final TextAlign? textAlign;
+  const EditorialTitle(this.first, this.emphasis, {
+    super.key, this.size = 35, this.letterSpacing = -1.2,
+    this.lineHeight = 1.03, this.inlineEmphasis = false, this.textAlign,
+  });
   @override Widget build(BuildContext context) => Text.rich(TextSpan(
-    text: '$first\n',
-    style: TextStyle(fontFamily: 'serif', fontSize: size, height: 1.03, letterSpacing: -1.2, color: mist),
-    children: [TextSpan(text: emphasis, style: const TextStyle(color: warm, fontStyle: FontStyle.italic))]),
-  );
+    text: inlineEmphasis ? first : '$first\n',
+    style: TextStyle(fontFamily: 'serif', fontSize: size, height: lineHeight,
+        letterSpacing: letterSpacing, color: mist),
+    children: [TextSpan(text: emphasis, style: const TextStyle(color: warm, fontStyle: FontStyle.italic))],
+  ), textAlign: textAlign);
 }
 class GoldButton extends StatelessWidget {
   final String label;

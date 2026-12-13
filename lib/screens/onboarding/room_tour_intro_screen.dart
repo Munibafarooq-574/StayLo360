@@ -1,21 +1,177 @@
+import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../../core/flow.dart';
 import '../../core/theme.dart';
-import '../../widgets/motion.dart';
 import 'onboard_base.dart';
-class RoomTourIntroScreen extends StatefulWidget{
- final FlowController flow;
- const RoomTourIntroScreen(this.flow,{super.key});
- @override State<RoomTourIntroScreen> createState()=>_RoomTourIntroScreenState();
+
+class RoomTourIntroScreen extends StatefulWidget {
+  final FlowController flow;
+  const RoomTourIntroScreen(this.flow, {super.key});
+  @override
+  State<RoomTourIntroScreen> createState() => _RoomTourIntroScreenState();
 }
-class _RoomTourIntroScreenState extends State<RoomTourIntroScreen>{
- int room=0;
- final photos=['room-360.jpg','room-bed.jpg','room-window.jpg','room-desk.jpg'];
- @override Widget build(BuildContext context)=>OnboardBase(flow:widget.flow,step:1,back:PageId.discover,next:PageId.bookingIntro,tag:'EXPLORE IN 360°',first:'Look around.',emphasis:'Feel at home.',description:'Explore a room before you book. Change your view to see the details.',artwork:Column(children:[
- SizedBox(height:245,child:Stack(alignment:Alignment.center,children:[
- Container(width:240,height:240,decoration:BoxDecoration(shape:BoxShape.circle,border:Border.all(color:gold,width:2))),
- ClipOval(child:SizedBox(width:222,height:222,child:GestureDetector(onHorizontalDragEnd:(d)=>setState(()=>room=(room+1)%photos.length),child:ZoomPhoto(photos[room],key:ValueKey(room))))),
- Positioned(bottom:8,child:Container(padding:const EdgeInsets.symmetric(horizontal:18,vertical:7),decoration:BoxDecoration(color:forest,borderRadius:BorderRadius.circular(20)),child:const Text('↔  360° preview',style:TextStyle(color:mist,fontWeight:FontWeight.bold)))),
- ])),
- Wrap(spacing:5,children:List.generate(4,(i)=>ChoiceChip(label:Text(['Room','Bed','View','Desk'][i]),selected:room==i,onSelected:(_)=>setState(()=>room=i))))]));
+
+class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
+  static const _labels = ['Window', 'Bed', 'Room'];
+  static const _positions = [-.64, .14, .82];
+  int _angle = 1;
+
+  void _select(int index) => setState(() => _angle = index.clamp(0, 2).toInt());
+
+  @override
+  Widget build(BuildContext context) => OnboardBase(
+    flow: widget.flow, step: 1, back: PageId.discover,
+    next: PageId.bookingIntro,
+    background: DecoratedBox(decoration: BoxDecoration(gradient: RadialGradient(
+      center: const Alignment(0, .1), radius: .75,
+      colors: [Color.lerp(forest, sage, .14)!, forest],
+    ))),
+    scene: Column(children: [
+      const SizedBox(height: 22),
+      const CinemaCopy(tag: '360° VIRTUAL ROOM TOUR',
+        first: 'Look inside\nbefore you ', emphasis: 'book.',
+        inlineEmphasis: true, centered: true),
+      Expanded(child: LayoutBuilder(builder: (context, bounds) {
+        final diameter = math.min(278.0, math.min(
+          bounds.maxWidth * .84, math.max(96.0, bounds.maxHeight - 74),
+        ));
+        return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          CinemaReveal(
+            delay: const Duration(milliseconds: 200),
+            duration: const Duration(milliseconds: 850),
+            startScale: .78, startRotation: -.157, distance: 0,
+            child: SizedBox(width: diameter, height: diameter,
+              child: Stack(clipBehavior: Clip.none, children: [
+                const Positioned.fill(child: _TourOrbit()),
+                Positioned.fill(
+                  child: Padding(padding: const EdgeInsets.all(8),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: warm, width: 2),
+                        boxShadow: [
+                          BoxShadow(color: warm.withValues(alpha: .13), spreadRadius: 5),
+                          BoxShadow(color: ink.withValues(alpha: .35), blurRadius: 25, offset: const Offset(0, 12)),
+                        ],
+                      ),
+                      child: Padding(padding: const EdgeInsets.all(2),
+                        child: ClipOval(child: GestureDetector(
+                          onHorizontalDragEnd: (details) {
+                            final velocity = details.primaryVelocity ?? 0;
+                            if (velocity != 0) _select(_angle + (velocity < 0 ? 1 : -1));
+                          },
+                          child: TweenAnimationBuilder<Alignment>(
+                            tween: AlignmentTween(begin: const Alignment(.14, 0),
+                                end: Alignment(_positions[_angle], 0)),
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero : const Duration(milliseconds: 1050),
+                            curve: Curves.easeOutCubic,
+                            builder: (_, alignment, _) => CinemaPhoto(
+                              'room-360.jpg', alignment: alignment,
+                              duration: const Duration(seconds: 8),
+                            ),
+                          ),
+                        )),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(bottom: 3, right: -1,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    decoration: BoxDecoration(color: gold,
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [BoxShadow(color: ink.withValues(alpha: .24), blurRadius: 14, offset: const Offset(0, 4))]),
+                    child: const Tooltip(message: 'Illustrative room photo-angle preview',
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.threesixty, color: forest, size: 18),
+                      SizedBox(width: 6),
+                      Text('360°', style: TextStyle(color: forest, fontWeight: FontWeight.w800, fontSize: 16)),
+                    ])),
+                  ),
+                ),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 9),
+          CinemaReveal(delay: const Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 600),
+            child: Wrap(alignment: WrapAlignment.center, spacing: 7,
+              children: [
+                for (var index = 0; index < _labels.length; index++)
+                  ChoiceChip(
+                    label: Text(_labels[index]), selected: _angle == index,
+                    showCheckmark: false,
+                    onSelected: (_) => _select(index),
+                    selectedColor: warm, backgroundColor: Colors.transparent,
+                    side: BorderSide(color: _angle == index ? warm : mist.withValues(alpha: .36)),
+                    shape: const StadiumBorder(),
+                    labelStyle: TextStyle(fontSize: 12,
+                      color: _angle == index ? forest : mist,
+                      fontWeight: _angle == index ? FontWeight.w700 : FontWeight.w500),
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 5),
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    visualDensity: VisualDensity.compact,
+                  ),
+              ],
+            ),
+          ),
+        ]);
+      })),
+      const CinemaReveal(delay: Duration(milliseconds: 500),
+        duration: Duration(milliseconds: 600),
+        child: CinemaDescription(
+          'Explore the room from every angle. See the bed, window and surroundings before choosing your stay.',
+          centered: true,
+        ),
+      ),
+    ]),
+  );
+}
+
+class _TourOrbit extends StatefulWidget {
+  const _TourOrbit();
+  @override
+  State<_TourOrbit> createState() => _TourOrbitState();
+}
+
+class _TourOrbitState extends State<_TourOrbit> with SingleTickerProviderStateMixin {
+  late final AnimationController _orbit = AnimationController(
+    vsync: this, duration: const Duration(seconds: 10));
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _orbit.stop();
+    } else if (!_orbit.isAnimating) {
+      _orbit.repeat();
+    }
+  }
+  @override
+  void dispose() {
+    _orbit.dispose();
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) => RotationTransition(
+    turns: _orbit, child: const CustomPaint(painter: _OrbitPainter()));
+}
+
+class _OrbitPainter extends CustomPainter {
+  const _OrbitPainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide / 2 - 1;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    final paint = Paint()..color = gold.withValues(alpha: .55)
+      ..style = PaintingStyle.stroke..strokeWidth = 1;
+    for (var i = 0; i < 90; i++) {
+      canvas.drawArc(rect, i * math.pi / 45, math.pi / 90, false, paint);
+    }
+    canvas.drawCircle(Offset(center.dx + radius, center.dy), 5,
+      Paint()..color = warm);
+  }
+  @override
+  bool shouldRepaint(covariant _OrbitPainter oldDelegate) => false;
 }

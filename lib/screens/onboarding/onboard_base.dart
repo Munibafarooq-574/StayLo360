@@ -54,7 +54,9 @@ class OnboardBase extends StatelessWidget {
                       scrollScene!,
                       const SizedBox(height: 17),
                       CinemaReveal(
-                        delay: const Duration(milliseconds: 360),
+                        delay: const Duration(milliseconds: 550),
+                        duration: const Duration(milliseconds: 1200),
+                        minimumOpacity: .65, distance: 8,
                         child: GoldButton(button, () => flow.go(next),
                             dark: darkButton),
                       ),
@@ -84,7 +86,9 @@ class OnboardBase extends StatelessWidget {
                       Expanded(child: scene),
                       const SizedBox(height: 17),
                       CinemaReveal(
-                        delay: const Duration(milliseconds: 360),
+                        delay: const Duration(milliseconds: 550),
+                        duration: const Duration(milliseconds: 1200),
+                        minimumOpacity: .65, distance: 8,
                         child: GoldButton(button, () => flow.go(next),
                             dark: darkButton),
                       ),
@@ -144,7 +148,7 @@ class _CinemaNav extends StatelessWidget {
                           TweenAnimationBuilder<double>(
                             tween: Tween(begin: reduced ? 1.0 : 0.0, end: 1.0),
                             duration: reduced ? Duration.zero :
-                                const Duration(milliseconds: 1120),
+                                const Duration(milliseconds: 2200),
                             curve: Curves.easeInOut,
                             builder: (_, value, _) => FractionallySizedBox(
                               alignment: Alignment.centerLeft,
@@ -206,7 +210,9 @@ class CinemaCopy extends StatelessWidget {
     final size = (width * (large ? .132 : .108))
         .clamp(large ? 39.0 : 32.0, large ? 53.0 : 43.0).toDouble();
     return CinemaReveal(
-      delay: const Duration(milliseconds: 140),
+      delay: const Duration(milliseconds: 380),
+      duration: const Duration(milliseconds: 1400),
+      distance: 24,
       child: Column(
         crossAxisAlignment: centered
             ? CrossAxisAlignment.center : CrossAxisAlignment.start,
@@ -244,16 +250,17 @@ class CinemaDescription extends StatelessWidget {
 class CinemaReveal extends StatelessWidget {
   final Widget child;
   final Duration delay, duration;
-  final double distance, startScale, startRotation;
+  final double distance, startScale, startRotation, minimumOpacity;
   final bool ticket;
   const CinemaReveal({
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 650),
+    this.duration = const Duration(milliseconds: 1400),
     this.distance = 15,
     this.startScale = 1,
     this.startRotation = 0,
+    this.minimumOpacity = 0,
     this.ticket = false,
   });
   @override
@@ -265,10 +272,11 @@ class CinemaReveal extends StatelessWidget {
       tween: Tween(begin: 0.0, end: 1.0), duration: total,
       child: child,
       builder: (_, value, child) {
-        final t = Interval(begin, 1, curve: Curves.easeOutCubic)
+        final t = Interval(begin, 1, curve: Curves.easeInOutSine)
             .transform(value);
         final motion = ticket ? Curves.easeOutBack.transform(t) : t;
-        return Opacity(opacity: t, child: Transform.translate(
+        return Opacity(opacity: minimumOpacity + (1 - minimumOpacity) * t,
+          child: Transform.translate(
           offset: Offset(0, distance * (1 - motion)),
           child: Transform.rotate(
             angle: startRotation * (1 - motion),
@@ -289,7 +297,7 @@ class CinemaPhoto extends StatelessWidget {
   final Alignment alignment;
   final Duration duration;
   const CinemaPhoto(this.file, {super.key, this.alignment = Alignment.center,
-    this.duration = const Duration(seconds: 9)});
+    this.duration = const Duration(seconds: 12)});
   @override
   Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
       ? Image.asset(assets + file, width: double.infinity,

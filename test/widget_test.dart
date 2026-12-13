@@ -123,4 +123,44 @@ void main(){
       flow.dispose();
     });
   }
+
+  testWidgets('All three onboarding reveals remain visible over a cinematic timeline', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 740);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final flow = FlowController();
+    final stages = [
+      (DiscoverScreen(flow), 'discover-marker-reveal'),
+      (RoomTourIntroScreen(flow), 'room-circle-reveal'),
+      (BookingIntroScreen(flow), 'booking-ticket-reveal'),
+    ];
+
+    for (final stage in stages) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(MaterialApp(
+        theme: stayLoTheme(),
+        builder: (context, screen) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: false),
+          child: screen!,
+        ),
+        home: stage.$1,
+      ));
+      final reveal = find.byKey(ValueKey(stage.$2));
+      final opacity = find.descendant(
+        of: reveal, matching: find.byType(Opacity),
+      ).first;
+      expect(tester.widget<Opacity>(opacity).opacity, 0);
+      await tester.pump(const Duration(milliseconds: 1200));
+      final midway = tester.widget<Opacity>(opacity).opacity;
+      expect(midway, greaterThan(0));
+      expect(midway, lessThan(1));
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.widget<Opacity>(opacity).opacity, 1);
+      expect(tester.takeException(), isNull);
+    }
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
 }

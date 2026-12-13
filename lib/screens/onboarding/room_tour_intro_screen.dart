@@ -37,8 +37,8 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
         first: 'Look inside\nbefore you ', emphasis: 'book.',
         inlineEmphasis: true, centered: true),
       if (scrolling) _tour(true) else Expanded(child: _tour(false)),
-      const CinemaReveal(delay: Duration(milliseconds: 500),
-        duration: Duration(milliseconds: 600),
+      const CinemaReveal(delay: Duration(milliseconds: 1050),
+        duration: Duration(milliseconds: 1400),
         child: CinemaDescription(
           'Explore the room from every angle. See the bed, window and surroundings before choosing your stay.',
           centered: true,
@@ -57,8 +57,9 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
         return Column(mainAxisSize: scrolling ? MainAxisSize.min : MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.center, children: [
           CinemaReveal(
-            delay: const Duration(milliseconds: 200),
-            duration: const Duration(milliseconds: 850),
+            key: const ValueKey('room-circle-reveal'),
+            delay: const Duration(milliseconds: 550),
+            duration: const Duration(milliseconds: 1800),
             startScale: .78, startRotation: -.157, distance: 0,
             child: SizedBox(width: diameter, height: diameter,
               child: Stack(clipBehavior: Clip.none, children: [
@@ -88,7 +89,7 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
                             child: CinemaPhoto(
                               _photos[_angle],
                               key: ValueKey(_photos[_angle]),
-                              duration: const Duration(seconds: 8),
+                              duration: const Duration(seconds: 12),
                             ),
                           ),
                         )),
@@ -114,8 +115,9 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
             ),
           ),
           const SizedBox(height: 9),
-          CinemaReveal(delay: const Duration(milliseconds: 500),
-            duration: const Duration(milliseconds: 600),
+          CinemaReveal(delay: const Duration(milliseconds: 900),
+            duration: const Duration(milliseconds: 1200),
+            minimumOpacity: .35,
             child: Wrap(alignment: WrapAlignment.center, spacing: 7,
               children: [
                 for (var index = 0; index < _labels.length; index++)
@@ -149,7 +151,7 @@ class _TourOrbit extends StatefulWidget {
 
 class _TourOrbitState extends State<_TourOrbit> with SingleTickerProviderStateMixin {
   late final AnimationController _orbit = AnimationController(
-    vsync: this, duration: const Duration(seconds: 10));
+    vsync: this, duration: const Duration(seconds: 16));
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();

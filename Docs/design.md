@@ -118,6 +118,7 @@ Existing:
 Target:
 - Micro feedback 120–180 ms, navigation 250–330 ms, content 330–420 ms, cinematic image motion 8–10 seconds. Ease out for entry, ease in-out for continuous image motion. Avoid repeated heavy motion on list cards; animate only first entry, use bounded clip and dispose controllers.
 - Respect MediaQuery.disableAnimations; show completed logo immediately in reduced motion, stop ripples/auto-zoom, no forced delays; user can continue even before splash finishes. Tour auto-spin optional and pauseable.
+- User-approved slower cinematic onboarding exception: entry into each slide 900ms (normal routes remain 330ms), editorial reveal 1400ms, Discover marker 1600ms, room circle and booking pass 1800ms, CTA 1200ms (partially visible immediately), photos 12s, continuous orbit 16s. Stagger starts to keep effects visible after route fade; use gentle ease-in-out. Do not delay navigation; reduced-motion skips the reveals.
 - Onboarding 3 screens differ visually (discover scenic, circular 360° interaction, booking preview), not identical carousels. Keep photo zoom consistent.
 - Auth and partner registration use calm entry reveal, progress and success feedback. Dashboard uses simple content reveal only.
 

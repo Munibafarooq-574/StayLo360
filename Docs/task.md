@@ -36,9 +36,9 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 |---|---|---|---|
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |
 | A02 | DRAFT — lifecycle/startup and debug hot reload refinements; retest NEXT | splash_screen.dart | first launch, hot restart, debug hot reload on splash, return from onboarding; drawing/ripple/bubble/CTA; no replay button |
-| A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen scenic zoom, gradient, Kalam badge/trail, lower copy, gold CTA; back/skip |
-| A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 8s zoom, orbit, gold CTA; photo-angle preview only |
-| A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass, Get started |
+| A03 | DRAFT — rebuilt against original cinematic source | discover_screen.dart | full-screen 12s scenic zoom, gradient, 1600ms Kalam badge/trail reveal, 1400ms lower copy, gold CTA; back/skip |
+| A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 12s zoom, 1800ms circular reveal, 16s orbit, gold CTA; photo-angle preview only |
+| A05 | DRAFT — rebuilt against original cinematic source | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass (1800ms after stagger), Get started |
 | A06 | DRAFT — refined | login_screen.dart | valid email and nonempty 8+ password, live gating, eye toggle, four-colour mock Google; no role selector |
 | A07 | DRAFT | role_screen.dart | 2 roles, choice goes to signup, login return |
 | A08 | DRAFT — refined | signup_screen.dart | required name, email syntax, fixed +92 with 10 national digits starting 3, 8+ characters/uppercase/lowercase/digit/special/no whitespace, first missing rule only (one concise message, hidden when valid), confirmation match, eye toggles, disabled until valid; mock Google |
@@ -58,7 +58,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
 | A24 | DRAFT — corrective patch after 6 failing widget matrix cases | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases, retest corrective patch NEXT |
-| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | all 20 pass; investigate any remaining failure before device QA |
+| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | all 21 pass (added motion-enabled three-slide timeline test); investigate any remaining failure before device QA |
 
 ## P2 — models and shared building blocks
 | ID | Status | One small action | Acceptance |

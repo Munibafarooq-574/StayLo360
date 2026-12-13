@@ -44,8 +44,10 @@ class _TravelMarker extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, bounds) {
     return CinemaReveal(
-      delay: const Duration(milliseconds: 300),
-      duration: const Duration(milliseconds: 800),
+      key: const ValueKey('discover-marker-reveal'),
+      delay: const Duration(milliseconds: 650),
+      duration: const Duration(milliseconds: 1600),
+      distance: 20,
       child: Stack(children: [
         Positioned(right: 50, top: bounds.maxHeight * .46 + 30,
           child: const SizedBox(width: 68, height: 63,

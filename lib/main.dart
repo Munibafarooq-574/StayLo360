@@ -56,6 +56,13 @@ class _FlowHostState extends State<FlowHost>{
  PageId.travellerDashboard=>DashboardBoundaryScreen(flow,false),
  PageId.partnerDashboard=>DashboardBoundaryScreen(flow,true),
  };
- return AnimatedSwitcher(duration:const Duration(milliseconds:330),transitionBuilder:(child,animation)=>FadeTransition(opacity:animation,child:SlideTransition(position:Tween(begin:const Offset(.035,0),end:Offset.zero).animate(animation),child:child)),child:KeyedSubtree(key:ValueKey(flow.page),child:screen));
+ final onboarding = flow.page == PageId.discover ||
+     flow.page == PageId.roomTour || flow.page == PageId.bookingIntro;
+ final reduced = MediaQuery.disableAnimationsOf(context);
+ return AnimatedSwitcher(
+   duration: reduced ? Duration.zero : Duration(milliseconds: onboarding ? 900 : 330),
+   reverseDuration: reduced ? Duration.zero : const Duration(milliseconds: 330),
+   switchInCurve: onboarding ? Curves.easeOut : Curves.linear,
+   transitionBuilder:(child,animation)=>FadeTransition(opacity:animation,child:SlideTransition(position:Tween(begin:const Offset(.035,0),end:Offset.zero).animate(animation),child:child)),child:KeyedSubtree(key:ValueKey(flow.page),child:screen));
  });
 }

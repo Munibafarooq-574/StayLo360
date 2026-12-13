@@ -33,12 +33,14 @@ class BookingIntroScreen extends StatelessWidget {
         SizedBox(height: 17),
         ColoredBox(color: forest, child: _copy),
         SizedBox(height: 16),
-        CinemaReveal(delay: Duration(milliseconds: 240),
+        CinemaReveal(delay: Duration(milliseconds: 550),
+          duration: Duration(milliseconds: 1600),
           child: AspectRatio(aspectRatio: 1.35, child: _photo),
         ),
         Padding(padding: EdgeInsets.symmetric(horizontal: 13),
-          child: CinemaReveal(delay: Duration(milliseconds: 310),
-            duration: Duration(milliseconds: 780), distance: 38,
+          child: CinemaReveal(key: ValueKey('booking-ticket-reveal'),
+            delay: Duration(milliseconds: 950),
+            duration: Duration(milliseconds: 1800), distance: 38,
             startRotation: -.0873, ticket: true, child: _BookingPass())),
       ],
     ),
@@ -46,29 +48,32 @@ class BookingIntroScreen extends StatelessWidget {
       const SizedBox(height: 17),
       _copy,
       const SizedBox(height: 16),
-      Expanded(child: CinemaReveal(delay: const Duration(milliseconds: 240),
-        child: LayoutBuilder(builder: (context, bounds) => Stack(
+      Expanded(child: LayoutBuilder(builder: (context, bounds) => Stack(
           clipBehavior: Clip.none, children: [
             Positioned(left: 0, right: 0, top: 0, bottom: bounds.maxHeight * .22,
-              child: DecoratedBox(
+              child: CinemaReveal(
+                delay: const Duration(milliseconds: 550),
+                duration: const Duration(milliseconds: 1600),
+                child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: _photoRadius,
                   boxShadow: [BoxShadow(color: forest.withValues(alpha: .19),
                     blurRadius: 24, offset: const Offset(0, 10))],
                 ),
                 child: _photo,
+                ),
               ),
             ),
             const Positioned(left: 13, right: 13, bottom: 0,
-              child: CinemaReveal(delay: Duration(milliseconds: 310),
-                duration: Duration(milliseconds: 780), distance: 38,
+              child: CinemaReveal(key: ValueKey('booking-ticket-reveal'),
+                delay: Duration(milliseconds: 950),
+                duration: Duration(milliseconds: 1800), distance: 38,
                 startRotation: -.0873, ticket: true,
                 child: _BookingPass(),
               ),
             ),
           ],
         )),
-      )),
     ]),
   );
 }
@@ -157,7 +162,7 @@ class _PassSpark extends StatefulWidget {
 
 class _PassSparkState extends State<_PassSpark> with SingleTickerProviderStateMixin {
   late final AnimationController _spark = AnimationController(vsync: this,
-    duration: const Duration(milliseconds: 1400));
+    duration: const Duration(milliseconds: 2200));
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();

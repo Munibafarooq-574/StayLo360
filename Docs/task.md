@@ -18,12 +18,13 @@
 | Total | 48 | 18 | 30 | 0 |
 A shared tour counts once. Two dashboard placeholder routes share one file and do not count as real dashboards. **18/48 = 37.5% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
-## P0 — establish working baseline (current next step)
+## P0 — establish working baseline (current next step: S03)
+S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; main tree inspected at fd16efe, six Docs files present and starter app/test only. S02 imports 26 Dart files, 8 exact original images, replaces starter test with three flow tests, merges only asset declaration in existing pubspec. Static import and image hashes checked; Flutter runtime/analyzer/test not run (SDK unavailable in working environment). User must pull and run S03.
 | ID | Status | One small action | Acceptance / evidence |
 |---|---|---|---|
-| S01 | TODO — NEXT | Inspect local Git status, create safe working copy/branch as user chooses; compare provided archive | Existing local work preserved; source/path inventory known |
-| S02 | TODO | Copy provided lib/assets/test and merge pubspec assets only if not already installed | Package name staylo360; exact 8 images present; android/ios/web retained |
-| S03 | TODO | Run flutter pub get | command passes; no unnecessary package added |
+| S01 | CHECKED (user terminal + GitHub inspection) | Inspect local Git status, create safe working copy/branch as user chooses; compare provided archive | Existing local work preserved; source/path inventory known |
+| S02 | DRAFT — source integrated; runtime pending | Copy provided lib/assets/test and merge pubspec assets only if not already installed | Package name staylo360; exact 8 images present; android/ios/web retained |
+| S03 | TODO — NEXT | Run flutter pub get | command passes; no unnecessary package added |
 | S04 | TODO | Run flutter analyze; fix one reported error at a time | zero analyzer errors or documented blocker |
 | S05 | TODO | Run flutter test | existing 3 flow-level tests pass or fix isolated failure |
 | S06 | TODO | Run flutter run -d chrome and inspect splash | locally runnable baseline; screenshot and no startup exception |

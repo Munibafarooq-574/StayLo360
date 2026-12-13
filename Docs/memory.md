@@ -1,5 +1,5 @@
 # StayLo 360° — Persistent Development Memory
-**Last documented:** 13 December 2026 • **Current checkpoint:** pre-dashboard source drafted; expanded traveller documentation v2 only; local run not yet confirmed.
+**Last documented:** 13 December 2026 • **Current checkpoint:** pre-dashboard overlay integrated in GitHub main (S02 draft); user local pull and runtime checks pending.
 This file is the handoff for a new AI session or human collaborator. Update after every meaningful task. Do not mark progress based solely on plans or screenshots from the web.
 
 ## 1. Read on every new session
@@ -46,7 +46,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 | Original website JS check | node --check app.js passed previously |
 | Both archives | ZIP integrity passed previously |
 | Runtime/analyzer/unit tests | NOT RUN (Flutter/Dart SDK unavailable in creation environment) |
-| Documentation | six files revised for expanded traveller scope; 14 additional routes / N01–N48; no code completion claim |
+| Documentation | six files present in Docs/; task and memory updated for S02 baseline import; remaining features unchanged |
 
 ## 5. Known issues / risks
 - Native screens are approximate reconstruction, not pixel-identical to the reference. Font differs (web Inter/Georgia vs Flutter Roboto/generic serif).
@@ -58,8 +58,8 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 - Potential UX/technical checks pending: Android back, route guards, text scale/keyboard overflow, reduced motion, focus/semantics, validator consistency, shared token extraction. Do not assert these issues were observed in a run; they are required QA.
 - Do not hardcode project progress as user-local work; archive might not have been copied.
 
-## 6. NEXT TASK — S01 (do not skip)
-Inspect the user's actual Flutter repo and Git status (or ask them to run/paste results if local machine inaccessible). Preserve current work. Confirm whether ZIP overlay already copied. Do not execute unrelated changes. Then do S02 through S07 sequentially: merge/import source -> pub get -> analyze/fix -> tests -> Chrome -> Android when available. Only after stable baseline continue A01 onward; build original B/T tasks as dependencies, then N01–N48 in task board dependency order, V partner work and Q final QA. No new feature is marked implemented.
+## 6. NEXT TASK — S03 (do not skip)
+S01 inspection completed: user terminal reported a clean main on Windows with Flutter 3.50.3/Dart 3.14.3; GitHub tree at fd16efe contains six Docs files, starter main/test and no imported assets. S02 integrates the existing 26 Dart files, eight original images and three flow tests on approved main while preserving SDK ^3.14.3, dependencies, platform files and other Docs. User local changes after last report remain uninspected. First check git status; if clean, pull origin main, then run S03 (flutter pub get). Proceed S04 analyzer, S05 tests, S06 supported preview target (Chrome only if web platform exists; check flutter devices), S07 Android. All runtime/analyzer/tests NOT RUN here due to missing Flutter/Dart SDK; record results before VERIFIED. No dashboard implemented; continue A01 onward only after baseline checks.
 
 Suggested commands for user-local PowerShell:
 ```powershell
@@ -67,7 +67,8 @@ cd H:\software\FlutterProjects\staylo360
 git status --short
 flutter --version
 flutter devices
-# after source import/merge:
+# check a clean tree before pulling the approved main update:
+git pull --ff-only origin main
 flutter pub get
 flutter analyze
 flutter test
@@ -81,6 +82,8 @@ Record actual output; if SDK not available or fails, solve setup before implemen
 | 2026-12-13 | Initial source delivery | Original prototype source archived; Flutter pre-dashboard overlay drafted, 26 Dart files, 8 assets, flow tests written. ZIP/static checks only. | S01 local baseline |
 | 2026-12-13 | Documentation v1 | Established six frontend-only project docs, initial 34-screen planning baseline, 16 native screens remaining, clear status/next task and quality gates. | S01 local baseline |
 | 2026-12-13 | Documentation v2 | Reviewed supplied traveller screenshots; added 14 planned routes and 48 small expanded tasks, updated six files. Scope now 48 real routes: 18 source drafts, 30 pending, zero verified. No Dart changes or run. | S01 local baseline |
+
+| 2026-12-13 | S01 + S02 | User local setup report and remote tree inspected; imported existing pre-dashboard source, eight image blobs (SHA matched originals), three flow tests and asset declaration on approved main. Flutter/Dart SDK unavailable in execution workspace; analyzer/format/test/run NOT RUN. No backend or dashboard work. | S03 pull + flutter pub get |
 
 ## 8. Update template (append after each task)
 ```markdown

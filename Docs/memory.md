@@ -1,5 +1,5 @@
 # StayLo 360° — Persistent Development Memory
-**Last documented:** 13 December 2026 • **Current checkpoint:** user-authorized auth validation and responsive-layout source refinements drafted after Android login/signup feedback; latest analyzer/tests/device verification pending. Earlier A02–A05 visual retest still pending.
+**Last documented:** 14 December 2026 • **Current checkpoint:** d34acaf user-local analyzer PASS (2.8s), tests 14 PASS / 6 FAIL (11s). A24 corrective source patch drafted with user approval; retest pending. Earlier A02–A05 visual retest still pending.
 This file is the handoff for a new AI session or human collaborator. Update after every meaningful task. Do not mark progress based solely on plans or screenshots from the web.
 
 ## 1. Read on every new session
@@ -45,7 +45,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 | Initial pre-dashboard static integrity | Dart source imports/bracket basic checks passed previously; not equivalent to analyze |
 | Original website JS check | node --check app.js passed previously |
 | Both archives | ZIP integrity passed previously |
-| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. User pulled cb3b6a9: analyze 1 info (6.8s), six tests PASS (9s); after local null-aware element fix, analyze zero issues (5.1s). Latest revision analyzer/test and Android visual retest pending; Chrome NOT RUN. Auth changes add 3 unit and 11 widget tests (20 total expected), not verified. |
+| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. User pulled cb3b6a9: analyze 1 info (6.8s), six tests PASS (9s); after local null-aware element fix, analyze zero issues (5.1s). User-local d34acaf analyzer PASS (2.8s), suite 14 pass / 6 fail (11s); all six responsive matrix cases failed. Corrective patch not yet analyzed/tested; Android visual retest pending; Chrome NOT RUN. |
 | Documentation | six files present in Docs/; task and memory updated for S02 baseline import; remaining features unchanged |
 
 ## 5. Known issues / risks
@@ -58,7 +58,12 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 - Potential UX/technical checks pending: Android back, route guards, text scale/keyboard overflow, reduced motion, focus/semantics, validator consistency, shared token extraction. Do not assert these issues were observed in a run; they are required QA.
 - Previous local pull/build confirmed by user terminal. Local Git status after testing and new A02 pull not yet inspected.
 
-## 6. NEXT TASK — A06/A08/A09/A11/A12/A24 local verification (do not skip)
+## 6. NEXT TASK — A24/A25 corrective patch retest (do not skip)
+- User pulled d34acaf and provided analyzer/test output: zero analyzer issues, 14 tests passed and six responsive matrix tests failed. ReviewScreen: Material/ListTile assertion across 320/360/390/430 normal sizes; 18px partner shell bottom overflow at 320/360. DiscoverScreen: 97px overflow at 360x640 scale 1.5. LoginScreen: 15px overflow at 740x360 scale 1.3. Tests stopped at the first failing screen in each matrix, so downstream screens at large scale remain unverified.
+- User approved targeted corrective patch on main. R04 scope includes shared auth/partner shells and three onboarding scenes because they share the responsive frame. Replace intrinsic-sized form sheets with natural-height SliverToBoxAdapter Material surfaces; trailing empty ivory filler occupies only spare viewport. This also places Review checkbox ink on its actual sheet Material. OnboardBase switches to natural-height scroll content on short viewports or enlarged text; Discover uses a bounded marker region, room tour sizes its image by available width and wraps chips naturally, Booking uses the same copy/photo/pass in a sequential compact layout rather than a fixed-height overlap. Normal-size cinematic branch retained. Exact paths: lib/widgets/{auth_widgets,partner_widgets}.dart and lib/screens/onboarding/{onboard_base,discover_screen,room_tour_intro_screen,booking_intro_screen}.dart. No validation, backend, route, asset, dependency or test changes. Scroll fallback may differ in spacing/arrangement on compact screens; verify visually.
+- Flutter/Dart SDK absent in workspace; corrective patch analyzer/tests NOT RUN. Keep all 20 tests unchanged. Next: git status --short, git pull --ff-only origin main, flutter analyze, flutter test (or targeted flutter test test/auth_widget_test.dart), report output. Only if clean, run on connected Samsung and complete prior visual QA. Do not mark verified until actual results.
+
+### Prior auth refinement context
 User explicitly approved grouped refinements after supplying login/signup screenshots showing premature red errors, single-colour Google mark and signup header overflowing by 6 pixels (R04 exception). Remote main prior to changes: a859a96.
 - Added shared core/validation.dart and PasswordChecklist, eye toggles and form-state gating. Login requires valid email syntax and existing 8+ password rule; signup requires name, email syntax, fixed +92 mobile with 10 digits starting 3, password rules (8+, upper, lower, number, special; no whitespace), and identical confirmation. Format checks do not verify identity or active phone/email ownership. Forgot/reset and demo OTP use consistent gating. Google mark reused from archived prototype; no third-party dependency added. No backend, credentials storage, live emails or actual Google auth.
 - Content-sized auth/partner headers and scrollable form shells address fixed-height overflow and keyboard; splash, room-tour controls and dashboard placeholders get layout-only fallback. Existing colours, imagery, animation identity and flow preserved. New tests cover input rules, OTP, recovery, and current routes at several viewports/text scales. Static delimiter checks only; Flutter/Dart unavailable here. Do not claim all devices or tests pass.
@@ -101,6 +106,8 @@ flutter run -d RR8M603D9HA
 | 2026-12-13 | A04 angle selector correction | User screenshot shows invisible Window/Room text and reports no visible angle change. Approved targeted chip colors and photo switching only; expanded existing three responsive tests to verify all selected states, colors and file mappings. New tests/analyzer/device retest NOT RUN in execution workspace (Flutter/Dart unavailable). | A04 device retest, then remaining A02–A05 QA |
 
 | 2026-12-13 | A06/A08/A09/A11/A12/A24 | User-approved grouped auth and responsive fixes; validation rules, disabled CTA, icon, eye controls, password checklist, OTP/recovery and scroll fallback drafted. Added 14 tests; SDK unavailable so analyzer/tests/device NOT RUN. | Pull, analyze, test and Android QA, then remaining A02–A05 retest |
+
+| 2026-12-14 | A24/A25 corrective patch | User-local d34acaf analyzer PASS (2.8s), suite 14 pass / 6 fail. Natural-height Material form sheets and adaptive onboarding source correction drafted, existing 20 tests untouched; corrective analyzer/test/device NOT RUN. | Local pull/analyze/test and visual QA |
 
 ## 8. Update template (append after each task)
 ```markdown

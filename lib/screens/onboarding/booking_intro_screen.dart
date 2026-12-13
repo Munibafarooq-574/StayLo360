@@ -7,6 +7,17 @@ class BookingIntroScreen extends StatelessWidget {
   final FlowController flow;
   const BookingIntroScreen(this.flow, {super.key});
 
+  static const _copy = CinemaCopy(tag: 'BOOK WITH CONFIDENCE',
+    first: 'Your stay,', emphasis: 'your way.',
+    description: 'Compare rooms, choose your dates and book at the price that works for you.');
+  static const _photoRadius = BorderRadius.only(topLeft: Radius.circular(94),
+    topRight: Radius.circular(16), bottomLeft: Radius.circular(16),
+    bottomRight: Radius.circular(16));
+  static const _photo = ClipRRect(
+    borderRadius: _photoRadius,
+    child: CinemaPhoto('room-window.jpg', alignment: Alignment(.10, 0)),
+  );
+
   @override
   Widget build(BuildContext context) => OnboardBase(
     flow: flow, step: 2, back: PageId.roomTour, next: PageId.login,
@@ -15,11 +26,25 @@ class BookingIntroScreen extends StatelessWidget {
       gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
         colors: [forest, forest, mist, mist], stops: [0, .44, .44, 1]),
     )),
+    scrollScene: const Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(height: 17),
+        ColoredBox(color: forest, child: _copy),
+        SizedBox(height: 16),
+        CinemaReveal(delay: Duration(milliseconds: 240),
+          child: AspectRatio(aspectRatio: 1.35, child: _photo),
+        ),
+        Padding(padding: EdgeInsets.symmetric(horizontal: 13),
+          child: CinemaReveal(delay: Duration(milliseconds: 310),
+            duration: Duration(milliseconds: 780), distance: 38,
+            startRotation: -.0873, ticket: true, child: _BookingPass())),
+      ],
+    ),
     scene: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 17),
-      const CinemaCopy(tag: 'BOOK WITH CONFIDENCE',
-        first: 'Your stay,', emphasis: 'your way.',
-        description: 'Compare rooms, choose your dates and book at the price that works for you.'),
+      _copy,
       const SizedBox(height: 16),
       Expanded(child: CinemaReveal(delay: const Duration(milliseconds: 240),
         child: LayoutBuilder(builder: (context, bounds) => Stack(
@@ -27,18 +52,11 @@ class BookingIntroScreen extends StatelessWidget {
             Positioned(left: 0, right: 0, top: 0, bottom: bounds.maxHeight * .22,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(94),
-                    topRight: Radius.circular(16), bottomLeft: Radius.circular(16),
-                    bottomRight: Radius.circular(16)),
+                  borderRadius: _photoRadius,
                   boxShadow: [BoxShadow(color: forest.withValues(alpha: .19),
                     blurRadius: 24, offset: const Offset(0, 10))],
                 ),
-                child: const ClipRRect(
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(94),
-                    topRight: Radius.circular(16), bottomLeft: Radius.circular(16),
-                    bottomRight: Radius.circular(16)),
-                  child: CinemaPhoto('room-window.jpg', alignment: Alignment(.10, 0)),
-                ),
+                child: _photo,
               ),
             ),
             const Positioned(left: 13, right: 13, bottom: 0,

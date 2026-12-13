@@ -10,6 +10,7 @@ class OnboardBase extends StatelessWidget {
   final int step;
   final PageId back, next;
   final Widget scene;
+  final Widget? scrollScene;
   final Widget? background;
   final bool darkButton;
   final String button;
@@ -21,6 +22,7 @@ class OnboardBase extends StatelessWidget {
     required this.back,
     required this.next,
     required this.scene,
+    this.scrollScene,
     this.background,
     this.darkButton = false,
     this.button = 'Continue',
@@ -33,6 +35,36 @@ class OnboardBase extends StatelessWidget {
       child: LayoutBuilder(builder: (context, bounds) {
         // Preserve a usable layout on short screens and with larger text.
         final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        // The editorial layouts use flex only at normal sizes. Large text and
+        // short viewports use a natural-height scene instead of fitting text
+        // into a guessed fixed height.
+        if (scrollScene != null && (scale > 1.15 || bounds.maxHeight < 560)) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: bounds.maxHeight),
+              child: Stack(children: [
+                if (background != null) Positioned.fill(child: background!),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(23, 16, 23, 19),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _CinemaNav(flow: flow, step: step, back: back),
+                      scrollScene!,
+                      const SizedBox(height: 17),
+                      CinemaReveal(
+                        delay: const Duration(milliseconds: 360),
+                        child: GoldButton(button, () => flow.go(next),
+                            dark: darkButton),
+                      ),
+                    ],
+                  ),
+                ),
+              ]),
+            ),
+          );
+        }
         final minimum = (step == 0 ? 570.0 : 660.0) +
             240 * math.max(0.0, scale - 1);
         final height = math.max(bounds.maxHeight, minimum);

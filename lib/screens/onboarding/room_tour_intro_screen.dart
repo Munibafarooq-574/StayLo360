@@ -26,18 +26,36 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
       center: const Alignment(0, .1), radius: .75,
       colors: [Color.lerp(forest, sage, .14)!, forest],
     ))),
-    scene: Column(children: [
+    scene: _scene(false),
+    scrollScene: _scene(true),
+  );
+
+  Widget _scene(bool scrolling) => Column(
+    mainAxisSize: scrolling ? MainAxisSize.min : MainAxisSize.max, children: [
       const SizedBox(height: 22),
       const CinemaCopy(tag: '360° VIRTUAL ROOM TOUR',
         first: 'Look inside\nbefore you ', emphasis: 'book.',
         inlineEmphasis: true, centered: true),
-      Expanded(child: LayoutBuilder(builder: (context, bounds) {
+      if (scrolling) _tour(true) else Expanded(child: _tour(false)),
+      const CinemaReveal(delay: Duration(milliseconds: 500),
+        duration: Duration(milliseconds: 600),
+        child: CinemaDescription(
+          'Explore the room from every angle. See the bed, window and surroundings before choosing your stay.',
+          centered: true,
+        ),
+      ),
+    ]);
+
+  Widget _tour(bool scrolling) => LayoutBuilder(builder: (context, bounds) {
         final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
         final controlsSpace = 74.0 + 88 * math.max(0.0, scale - 1);
-        final diameter = math.min(278.0, math.min(
-          bounds.maxWidth * .84, math.max(96.0, bounds.maxHeight - controlsSpace),
-        ));
-        return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        final diameter = scrolling
+            ? math.min(278.0, bounds.maxWidth * .84)
+            : math.min(278.0, math.min(
+              bounds.maxWidth * .84, math.max(96.0, bounds.maxHeight - controlsSpace),
+            ));
+        return Column(mainAxisSize: scrolling ? MainAxisSize.min : MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center, children: [
           CinemaReveal(
             delay: const Duration(milliseconds: 200),
             duration: const Duration(milliseconds: 850),
@@ -120,16 +138,7 @@ class _RoomTourIntroScreenState extends State<RoomTourIntroScreen> {
             ),
           ),
         ]);
-      })),
-      const CinemaReveal(delay: Duration(milliseconds: 500),
-        duration: Duration(milliseconds: 600),
-        child: CinemaDescription(
-          'Explore the room from every angle. See the bed, window and surroundings before choosing your stay.',
-          centered: true,
-        ),
-      ),
-    ]),
-  );
+      });
 }
 
 class _TourOrbit extends StatefulWidget {

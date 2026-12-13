@@ -1,10 +1,10 @@
 # StayLo 360° — Frontend Task Board
-**As of 13 December 2026.** Revision 2 expands traveller scope. Each task is small and ordered. Execute only one unblocked task at a time, read Rules.md, and update memory.md afterward. This tracks the supplied source archive, not uninspected files on the user's computer.
+**As of 14 December 2026.** Revision 2 expands traveller scope. Each task is small and ordered. Execute only one unblocked task at a time, read Rules.md, and update memory.md afterward. This tracks the supplied source archive, not uninspected files on the user's computer.
 
 ## Status key
 - [x] DRAFT = source written / inspected structurally; **not verified** at runtime.
 - [ ] TODO = not implemented. BLOCKED = reason noted. VERIFIED = locally analyzed, tested and relevant visual/interaction checks actually passed.
-- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. Device visual checks pending; no fully verified Flutter screen yet.
+- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. User-local d34acaf: analyzer PASS (2.8s), tests 14 pass / 6 fail (11s); all failures were responsive matrix cases. Device visual checks pending; no fully verified Flutter screen yet.
 
 ## Revised baseline progress (screen count, not project completion)
 | Area | Baseline target | Draft native real screens | Pending real screens | Verified |
@@ -57,8 +57,8 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A21 | TODO | Audit system back and role guards | prevents bypass/incorrect role; added flow tests |
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
-| A24 | DRAFT — shared responsive layouts refined | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix authored for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; runtime pending |
-| A25 | TODO | Run all pre-dashboard flow widget tests | traveller, partner, reset, Google mock and invalid inputs pass |
+| A24 | DRAFT — corrective patch after 6 failing widget matrix cases | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases, retest corrective patch NEXT |
+| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full unchanged pre-dashboard test suite after A24 fix | all 20 pass; investigate any remaining failure before device QA |
 
 ## P2 — models and shared building blocks
 | ID | Status | One small action | Acceptance |

@@ -22,15 +22,20 @@ class DiscoverScreen extends StatelessWidget {
         stops: const [0, .25, .45, .64, .91],
       ))),
     ]),
-    scene: const Column(crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(child: _TravelMarker()),
-        SizedBox(height: 8),
-        CinemaCopy(tag: 'DISCOVER PAKISTAN', first: 'Find your\nnext ',
+    scene: _scene(false),
+    scrollScene: _scene(true),
+  );
+
+  Widget _scene(bool scrolling) => Column(
+    mainAxisSize: scrolling ? MainAxisSize.min : MainAxisSize.max,
+    crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (scrolling) const SizedBox(height: 185, child: _TravelMarker())
+        else const Expanded(child: _TravelMarker()),
+        const SizedBox(height: 8),
+        const CinemaCopy(tag: 'DISCOVER PAKISTAN', first: 'Find your\nnext ',
           emphasis: 'escape.', inlineEmphasis: true, large: true,
           description: 'From Swat’s river valleys to Pakistan’s vibrant cities, discover stays worth the journey.'),
       ],
-    ),
   );
 }
 

@@ -77,12 +77,10 @@ class AuthShell extends StatelessWidget {
                 )),
               ]),
             ),
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Container(
-                width: double.infinity,
-                decoration: const BoxDecoration(color: mist,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+            SliverToBoxAdapter(
+              child: Material(
+                color: mist,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
@@ -94,6 +92,10 @@ class AuthShell extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: ColoredBox(color: mist),
             ),
           ],
         ),

@@ -51,10 +51,9 @@ class PartnerShell extends StatelessWidget {
              ),
            )),
          ])),
-         SliverFillRemaining(hasScrollBody: false,
-           child: Container(width: double.infinity,
-             decoration: const BoxDecoration(color: mist,
-               borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+         SliverToBoxAdapter(
+           child: Material(color: mist,
+             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
              child: Center(child: ConstrainedBox(
                constraints: const BoxConstraints(maxWidth: 560),
                child: Padding(padding: const EdgeInsets.fromLTRB(21, 18, 21, 16),
@@ -66,6 +65,10 @@ class PartnerShell extends StatelessWidget {
                ),
              )),
            ),
+         ),
+         const SliverFillRemaining(
+           hasScrollBody: false,
+           child: ColoredBox(color: mist),
          ),
        ],
      )),

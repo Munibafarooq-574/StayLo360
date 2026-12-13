@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/flow.dart';
 import '../core/theme.dart';
 import '../widgets/motion.dart';
@@ -17,9 +17,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override Widget build(BuildContext context)=>Scaffold(backgroundColor:forest,
     body:Stack(fit:StackFit.expand,children:[
       const ZoomPhoto('swat-lodge.jpg'),
-      DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest,forest.withOpacity(.75),forest.withOpacity(.30),forest],stops:const [0,.26,.65,1]))),
+      DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest,forest.withValues(alpha: .75),forest.withValues(alpha: .30),forest],stops:const [0,.26,.65,1]))),
       SafeArea(child:Padding(padding:const EdgeInsets.fromLTRB(24,27,24,16),child:AnimatedBuilder(
-        animation:Listenable.merge([timeline,ripple]),builder:(_,__) {
+        animation:Listenable.merge([timeline,ripple]),builder:(_,_) {
           final t=timeline.value;final a=part(t,.53,.84);final b=part(t,.58,.88);
           return Column(children:[
             const Text('PAKISTAN • YOUR NEXT STAY',style:TextStyle(color:Color(0xFFD8E7DC),fontWeight:FontWeight.w700,fontSize:10,letterSpacing:2.1)),

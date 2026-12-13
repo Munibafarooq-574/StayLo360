@@ -1,5 +1,5 @@
 # StayLo 360° — Persistent Development Memory
-**Last documented:** 13 December 2026 • **Current checkpoint:** pre-dashboard overlay integrated in GitHub main (S02 draft); user local pull and runtime checks pending.
+**Last documented:** 13 December 2026 • **Current checkpoint:** S02 overlay pulled locally, S03 pub get PASS, first S04 analyze reports 41 infos (zero errors/warnings); targeted fixes committed, follow-up analyze pending.
 This file is the handoff for a new AI session or human collaborator. Update after every meaningful task. Do not mark progress based solely on plans or screenshots from the web.
 
 ## 1. Read on every new session
@@ -45,7 +45,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 | Initial pre-dashboard static integrity | Dart source imports/bracket basic checks passed previously; not equivalent to analyze |
 | Original website JS check | node --check app.js passed previously |
 | Both archives | ZIP integrity passed previously |
-| Runtime/analyzer/unit tests | NOT RUN (Flutter/Dart SDK unavailable in creation environment) |
+| Runtime/analyzer/unit tests | User-local flutter pub get PASS; first analyze: 0 errors, 0 warnings, 41 infos. Follow-up analyze, tests and preview NOT RUN |
 | Documentation | six files present in Docs/; task and memory updated for S02 baseline import; remaining features unchanged |
 
 ## 5. Known issues / risks
@@ -58,8 +58,8 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 - Potential UX/technical checks pending: Android back, route guards, text scale/keyboard overflow, reduced motion, focus/semantics, validator consistency, shared token extraction. Do not assert these issues were observed in a run; they are required QA.
 - Do not hardcode project progress as user-local work; archive might not have been copied.
 
-## 6. NEXT TASK — S03 (do not skip)
-S01 inspection completed: user terminal reported a clean main on Windows with Flutter 3.50.3/Dart 3.14.3; GitHub tree at fd16efe contains six Docs files, starter main/test and no imported assets. S02 integrates the existing 26 Dart files, eight original images and three flow tests on approved main while preserving SDK ^3.14.3, dependencies, platform files and other Docs. User local changes after last report remain uninspected. First check git status; if clean, pull origin main, then run S03 (flutter pub get). Proceed S04 analyzer, S05 tests, S06 supported preview target (Chrome only if web platform exists; check flutter devices), S07 Android. All runtime/analyzer/tests NOT RUN here due to missing Flutter/Dart SDK; record results before VERIFIED. No dashboard implemented; continue A01 onward only after baseline checks.
+## 6. NEXT TASK — S04 re-run (do not skip)
+S01 inspection completed, S02 overlay pulled (7b7ab9f fast-forward, 38 files changed), S03 PASS (user terminal: Got dependencies!; four newer version notices, no failure). User-local S04 flutter analyze reported 0 errors, 0 warnings, 41 informational diagnostics (5.5 seconds). Targeted source edits address all 41 reported locations: 25 UI imports use the existing material_ui dependency; flow controller uses Flutter foundation only; 7 withOpacity calls use withValues(alpha: ...); 3 loop blocks; 3 interpolations; 1 duplicate wildcard; dropdown initialValue. No SDK/dependency/asset/platform/flow changes. Source inspection verified the transformations, but Flutter SDK unavailable in execution workspace. Check local status, pull approved main, run flutter analyze again, send complete output. Only then mark S04 verified and run S05 flutter test, then S06/S07 preview. No actual dashboard added.
 
 Suggested commands for user-local PowerShell:
 ```powershell
@@ -84,6 +84,8 @@ Record actual output; if SDK not available or fails, solve setup before implemen
 | 2026-12-13 | Documentation v2 | Reviewed supplied traveller screenshots; added 14 planned routes and 48 small expanded tasks, updated six files. Scope now 48 real routes: 18 source drafts, 30 pending, zero verified. No Dart changes or run. | S01 local baseline |
 
 | 2026-12-13 | S01 + S02 | User local setup report and remote tree inspected; imported existing pre-dashboard source, eight image blobs (SHA matched originals), three flow tests and asset declaration on approved main. Flutter/Dart SDK unavailable in execution workspace; analyzer/format/test/run NOT RUN. No backend or dashboard work. | S03 pull + flutter pub get |
+
+| 2026-12-13 | S03 + S04 | User terminal confirms pull and pub get PASS; analyzer first run 41 informational issues, zero errors/warnings. 41 reported locations addressed through scoped edits to 26 Dart files; no dependencies or UI changes. Re-analyze/test/run NOT RUN in workspace. | S04 re-run on user's Flutter SDK |
 
 ## 8. Update template (append after each task)
 ```markdown

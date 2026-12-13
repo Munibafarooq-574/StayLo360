@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/flow.dart';
 import '../core/theme.dart';
 import 'motion.dart';
@@ -13,7 +13,7 @@ class PartnerShell extends StatelessWidget {
  const PartnerShell({super.key,required this.flow,required this.step,required this.back,required this.title,required this.subtitle,required this.body,required this.onNext,this.button='Continue'});
  @override Widget build(BuildContext context)=>Scaffold(backgroundColor:forest,body:SafeArea(child:Column(children:[
  SizedBox(height:168,child:Stack(fit:StackFit.expand,children:[
- const ZoomPhoto('swat-lodge.jpg'),Container(color:forest.withOpacity(.83)),
+ const ZoomPhoto('swat-lodge.jpg'),Container(color:forest.withValues(alpha: .83)),
  Padding(padding:const EdgeInsets.fromLTRB(22,8,22,12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
  Row(children:[RoundBack(()=>flow.go(back)),const Expanded(child:Center(child:Brand())),const SizedBox(width:40)]),
  Row(children:List.generate(4,(i)=>Expanded(child:Container(height:4,margin:const EdgeInsets.only(right:5),decoration:BoxDecoration(color:i<=step?gold:Colors.white24,borderRadius:BorderRadius.circular(3)))))),
@@ -35,7 +35,7 @@ class PropertyDropdown extends StatelessWidget{
  const PropertyDropdown({super.key,required this.label,required this.initial,required this.options,required this.onChanged});
  @override Widget build(BuildContext context)=>Padding(padding:const EdgeInsets.only(bottom:12),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
  Text(label,style:const TextStyle(color:forest,fontWeight:FontWeight.bold,fontSize:12)),const SizedBox(height:5),
- DropdownButtonFormField<String>(value:options.contains(initial)?initial:null, isExpanded:true, hint:Text('Select '+label.toLowerCase()),items:options.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v){if(v!=null)onChanged(v);},validator:(v)=>v==null?'Required':null)
+ DropdownButtonFormField<String>(initialValue:options.contains(initial)?initial:null, isExpanded:true, hint:Text('Select ${label.toLowerCase()}'),items:options.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v){if(v!=null)onChanged(v);},validator:(v)=>v==null?'Required':null)
  ]));
 }
 class InfoPanel extends StatelessWidget{

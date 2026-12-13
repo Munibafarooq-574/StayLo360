@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/flow.dart';
 import '../core/theme.dart';
 import 'motion.dart';
@@ -15,7 +15,7 @@ class AuthShell extends StatelessWidget {
     body: SafeArea(child: Column(children: [
       SizedBox(height: compact?158:218, child: Stack(fit: StackFit.expand, children: [
         const ZoomPhoto('swat-lodge.jpg'),
-        DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [forest.withOpacity(.96),forest.withOpacity(.46)]))),
+        DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [forest.withValues(alpha: .96),forest.withValues(alpha: .46)]))),
         Padding(padding: const EdgeInsets.fromLTRB(22,12,22,16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children:[RoundBack(()=>flow.go(back)),const Expanded(child: Center(child: Brand())),const SizedBox(width:40)]),
           const Spacer(), Rise(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
@@ -77,7 +77,7 @@ class SuccessShell extends StatelessWidget {
   const SuccessShell({super.key,required this.first,required this.emphasis,required this.message,required this.button,required this.onNext,this.icon=Icons.check});
   @override Widget build(BuildContext context)=>Scaffold(backgroundColor:forest,body:Stack(fit:StackFit.expand,children:[
     const ZoomPhoto('swat-lodge.jpg'),
-    DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest.withOpacity(.72),forest]))),
+    DecoratedBox(decoration:BoxDecoration(gradient:LinearGradient(begin:Alignment.topCenter,end:Alignment.bottomCenter,colors:[forest.withValues(alpha: .72),forest]))),
     SafeArea(child:Padding(padding:const EdgeInsets.all(23),child:Column(children:[
       const Brand(width:155),Expanded(child:Center(child:Rise(child:Column(mainAxisSize:MainAxisSize.min,children:[
         TweenAnimationBuilder<double>(tween:Tween(begin:.4,end:1),duration:const Duration(milliseconds:650),curve:Curves.elasticOut,builder:(_,t,c)=>Transform.scale(scale:t,child:c),child:CircleAvatar(radius:44,backgroundColor:gold,child:Icon(icon,color:forest,size:46))),

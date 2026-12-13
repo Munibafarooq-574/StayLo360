@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/theme.dart';
 
 class Rise extends StatelessWidget {
@@ -41,7 +41,7 @@ class EditorialTitle extends StatelessWidget {
   final double size;
   const EditorialTitle(this.first, this.emphasis, {super.key, this.size = 35});
   @override Widget build(BuildContext context) => Text.rich(TextSpan(
-    text: first+'\n',
+    text: '$first\n',
     style: TextStyle(fontFamily: 'serif', fontSize: size, height: 1.03, letterSpacing: -1.2, color: mist),
     children: [TextSpan(text: emphasis, style: const TextStyle(color: warm, fontStyle: FontStyle.italic))]),
   );
@@ -62,6 +62,6 @@ class RoundBack extends StatelessWidget {
   const RoundBack(this.onPressed, {super.key});
   @override Widget build(BuildContext context) => IconButton(
     onPressed: onPressed, tooltip: 'Back', icon: const Icon(Icons.arrow_back, size: 20, color: mist),
-    style: IconButton.styleFrom(backgroundColor: forest.withOpacity(.35), side: const BorderSide(color: Colors.white38)),
+    style: IconButton.styleFrom(backgroundColor: forest.withValues(alpha: .35), side: const BorderSide(color: Colors.white38)),
   );
 }

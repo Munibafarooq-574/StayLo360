@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             ]))),
             Opacity(opacity:part(t,.84,1),child:Column(children:[
               GoldButton('Explore StayLo',()=>widget.flow.go(PageId.discover)),
-              TextButton.icon(onPressed:()=>timeline.forward(from:0),icon:const Icon(Icons.replay,size:15,color:warm),label:const Text('Replay animation',style:TextStyle(color:warm,fontSize:12))),
+              const SizedBox(height:16),
               const Text('Made for Pakistan. Inspired by Swat.',style:TextStyle(color:mist,fontSize:11))
             ]))
           ]);

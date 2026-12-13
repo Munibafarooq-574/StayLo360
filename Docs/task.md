@@ -4,7 +4,7 @@
 ## Status key
 - [x] DRAFT = source written / inspected structurally; **not verified** at runtime.
 - [ ] TODO = not implemented. BLOCKED = reason noted. VERIFIED = locally analyzed, tested and relevant visual/interaction checks actually passed.
-- Existing tests are written but not executed; SDK was unavailable in creation environment. No verified Flutter screen yet.
+- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. Post-A02 checks pending; no fully verified Flutter screen yet.
 
 ## Revised baseline progress (screen count, not project completion)
 | Area | Baseline target | Draft native real screens | Pending real screens | Verified |
@@ -18,24 +18,24 @@
 | Total | 48 | 18 | 30 | 0 |
 A shared tour counts once. Two dashboard placeholder routes share one file and do not count as real dashboards. **18/48 = 37.5% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
-## P0 — establish working baseline (current next step: S04 re-run)
-S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; main tree inspected at fd16efe, six Docs files present and starter app/test only. S02 imports 26 Dart files, 8 exact original images, replaces starter test with three flow tests, merges only asset declaration in existing pubspec. Static import and image hashes checked; Flutter runtime/analyzer/test not run (SDK unavailable in working environment). User pulled 7b7ab9f and S03 passed. First analyzer run (5.5s): 0 errors, 0 warnings, 41 infos. S04 applies targeted fixes to 26 lib Dart files: material_ui imports (foundation for controller), 7 opacity calls, 3 braces, 3 interpolations, 1 unused-parameter name, 1 dropdown initialValue. No new package or UI change. Fresh analyze/test NOT RUN here; user must pull and re-run flutter analyze before S05.
+## P0 — establish working baseline (current next step: A02 targeted retest)
+S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; main tree inspected at fd16efe, six Docs files present and starter app/test only. S02 imports 26 Dart files, 8 exact original images, replaces starter test with three flow tests, merges only asset declaration in existing pubspec. Static import and image hashes checked; Flutter runtime/analyzer/test not run (SDK unavailable in working environment). User pulled 7b7ab9f and S03 passed. First analyzer run (5.5s): 0 errors, 0 warnings, 41 infos. S04 applies targeted fixes to 26 lib Dart files: material_ui imports (foundation for controller), 7 opacity calls, 3 braces, 3 interpolations, 1 unused-parameter name, 1 dropdown initialValue. No new package or UI change. User subsequently pulled e744f7b: flutter analyze reported No issues found (8.1s); flutter test reported +3 All tests passed (9s). Android NDK installed manually; APK built and installed on Samsung SM A505F (Android 11), splash screenshot supplied. Chrome preview not run. User explicitly requested A02 removal of manual replay before further QA.
 | ID | Status | One small action | Acceptance / evidence |
 |---|---|---|---|
 | S01 | CHECKED (user terminal + GitHub inspection) | Inspect local Git status, create safe working copy/branch as user chooses; compare provided archive | Existing local work preserved; source/path inventory known |
-| S02 | DRAFT — source integrated; runtime pending | Copy provided lib/assets/test and merge pubspec assets only if not already installed | Package name staylo360; exact 8 images present; android/ios/web retained |
+| S02 | PASS — source integrated and Android app launched | Copy provided lib/assets/test and merge pubspec assets only if not already installed | Package name staylo360; exact 8 images present; android/ios/web retained |
 | S03 | PASS — user terminal: Got dependencies! | Run flutter pub get | command passes; no unnecessary package added |
-| S04 | DRAFT — 41 informational notices addressed; re-run NEXT | Run flutter analyze; fix one reported error at a time | zero analyzer errors or documented blocker |
-| S05 | TODO | Run flutter test | existing 3 flow-level tests pass or fix isolated failure |
-| S06 | TODO | Run flutter run -d chrome and inspect splash | locally runnable baseline; screenshot and no startup exception |
-| S07 | TODO | Confirm device availability and Android launch when possible | flutter devices; Android rendering check or blocker recorded |
+| S04 | PASS — user terminal: No issues found (8.1s) | Run flutter analyze; fix one reported error at a time | zero analyzer errors or documented blocker |
+| S05 | PASS — user terminal: 3 flow tests passed (9s) | Run flutter test | existing 3 flow-level tests pass or fix isolated failure |
+| S06 | TODO — Chrome preview not run; Android used first | Run flutter run -d chrome and inspect splash | locally runnable baseline; screenshot and no startup exception |
+| S07 | PASS — device detected, APK built/installed, splash shown; full UI QA pending | Confirm device availability and Android launch when possible | flutter devices; Android rendering check or blocker recorded |
 
 ## P1 — pre-dashboard source already drafted; verify/refine individually
 Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0.
 | ID | Status | Screen / item | Acceptance / evidence |
 |---|---|---|---|
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |
-| A02 | DRAFT | splash_screen.dart | drawing, ripple, left/right wordmark, replay, CTA; no clipping |
+| A02 | DRAFT — manual replay removed by user request; retest NEXT | splash_screen.dart | startup drawing, ripple, left/right wordmark, no replay button, Explore CTA and footer; no clipping |
 | A03 | DRAFT | discover_screen.dart | scenic zoom, next/back/skip |
 | A04 | DRAFT | room_tour_intro_screen.dart | photo angle interaction and honest preview label |
 | A05 | DRAFT | booking_intro_screen.dart | attractive booking preview and Get started |

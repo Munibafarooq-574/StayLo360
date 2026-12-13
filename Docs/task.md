@@ -4,7 +4,7 @@
 ## Status key
 - [x] DRAFT = source written / inspected structurally; **not verified** at runtime.
 - [ ] TODO = not implemented. BLOCKED = reason noted. VERIFIED = locally analyzed, tested and relevant visual/interaction checks actually passed.
-- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. Post-A02 checks pending; no fully verified Flutter screen yet.
+- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. Device visual checks pending; no fully verified Flutter screen yet.
 
 ## Revised baseline progress (screen count, not project completion)
 | Area | Baseline target | Draft native real screens | Pending real screens | Verified |
@@ -31,7 +31,7 @@ S01 evidence: user reported clean local main, Flutter 3.50.3 and Dart 3.14.3; ma
 | S07 | PASS — device detected, APK built/installed, splash shown; full UI QA pending | Confirm device availability and Android launch when possible | flutter devices; Android rendering check or blocker recorded |
 
 ## P1 — pre-dashboard source already drafted; verify/refine individually
-Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0. User authorized grouped A02–A05 polish after providing six comparison screenshots. Re-run analyze and all tests (3 prior flow tests plus 3 added responsive widget tests; not run yet), then compare native screenshots to the approved originals. No other screens modified.
+Each row marked DRAFT needs local test and visual acceptance. Work top-down following P0. User authorized grouped A02–A05 polish after providing six comparison screenshots. User pulled cb3b6a9: analyzer reported only one informational use_null_aware_elements lint (6.8s); all six tests passed (9s). User applied ?background locally and analyzer then passed with zero issues (5.1s). Re-run tests on final pulled revision, then compare native screenshots to the approved originals. No other screens modified.
 | ID | Status | Screen / item | Acceptance / evidence |
 |---|---|---|---|
 | A01 | DRAFT | theme.dart + shared assets | palette/logo/asset import matches latest reference |

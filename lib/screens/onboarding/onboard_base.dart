@@ -42,7 +42,7 @@ class OnboardBase extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (background != null) background!,
+                ?background,
                 Padding(
                   padding: const EdgeInsets.fromLTRB(23, 16, 23, 19),
                   child: Column(

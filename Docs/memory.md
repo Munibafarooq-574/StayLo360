@@ -1,5 +1,5 @@
 # StayLo 360° — Persistent Development Memory
-**Last documented:** 13 December 2026 • **Current checkpoint:** S04 analyzer PASS, S05 flow tests PASS, S07 Android build/install and splash screenshot observed on previous baseline; A02–A05 targeted splash/onboarding parity refinements drafted after device feedback; verification pending.
+**Last documented:** 13 December 2026 • **Current checkpoint:** S04 analyzer PASS, S05 flow tests PASS, S07 Android build/install and splash screenshot observed on previous baseline; A02–A05 source refinements; six tests PASS before final syntax cleanup, analyzer PASS after local syntax cleanup; device visual verification pending.
 This file is the handoff for a new AI session or human collaborator. Update after every meaningful task. Do not mark progress based solely on plans or screenshots from the web.
 
 ## 1. Read on every new session
@@ -45,7 +45,7 @@ Then inspect actual repo and Git status before changes. If docs and source disag
 | Initial pre-dashboard static integrity | Dart source imports/bracket basic checks passed previously; not equivalent to analyze |
 | Original website JS check | node --check app.js passed previously |
 | Both archives | ZIP integrity passed previously |
-| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. Post-A02–A05 analyzer/tests/device retest NOT RUN; Chrome NOT RUN. |
+| Runtime/analyzer/unit tests | User-local S03 PASS; S04 re-run No issues found (8.1s); S05 +3 All tests passed (9s); S07 Android build and install PASS, splash screenshot observed. User pulled cb3b6a9: analyze 1 info (6.8s), six tests PASS (9s); after local null-aware element fix, analyze zero issues (5.1s). Final revision test re-run and Android visual retest pending; Chrome NOT RUN. |
 | Documentation | six files present in Docs/; task and memory updated for S02 baseline import; remaining features unchanged |
 
 ## 5. Known issues / risks
@@ -64,7 +64,7 @@ User supplied six screenshots: images 1–3 approved web prototype, images 4–6
 - A02: defer timeline until photo/wordmark precache and a rendered frame, pause when activity not resumed and restart correctly on recreated splash; debug reassemble resets controllers, so hot reload on visible splash replays. Honor reduced motion. Cause is a plausible startup lifecycle/timing issue, not confirmed by a trace.
 - A03: full-screen Swat scene, photo zoom, location badge and dashed trail, bottom editorial copy and gold CTA. A04: forest radial scene, circular room photo and orbit, angle position animation, Window/Bed/Room, gold badge and CTA. The 360° scene is an illustrative photo-angle preview (tooltip), not a true spherical tour. A05: 44% forest/ivory split, curved photo and animated forest booking pass with dotted rule/notches and gold sparkle, dark CTA.
 - Exact Dart files: lib/screens/splash_screen.dart, lib/screens/onboarding/{onboard_base,discover_screen,room_tour_intro_screen,booking_intro_screen}.dart, lib/widgets/motion.dart (compatible optional duration/typography parameters only), test/widget_test.dart (three responsive widget tests added; prior tests retained). No auth/partner/dashboard changes or dependencies.
-- Source-level inspection only; delimiter/asset/text/reference checks and diff review are not Dart compilation or golden tests. Flutter/Dart unavailable in execution workspace. Post-change analyzer, tests, visual comparison and actual Android hot reload/restart behavior NOT RUN. Do not mark VERIFIED until actual output and screenshots.
+- Source-level inspection only; delimiter/asset/text/reference checks and diff review are not Dart compilation or golden tests. Flutter/Dart unavailable in execution workspace. User-local analyzer and tests were run as above. The only lint was resolved by replacing the conditional background list element with ?background, a user-confirmed equivalent syntax cleanup. Final revision tests and actual Android visual/hot reload/restart behavior not yet run. Do not mark VERIFIED until actual output and screenshots.
 - Next: stop running debug session, check local Git status, pull approved main; run below. Verify first launch, R, r while splash visible, onboarding Back, Skip, Continue, three room angles, booking ticket and Get started. Compare all screens to images 1–3; report overflow/jank. No dashboard work yet.
 ```powershell
 git status --short
@@ -89,6 +89,8 @@ flutter run -d RR8M603D9HA
 | 2026-12-13 | A02 | User approved native splash replay removal. Code commit 40b192c changes one line only (replay button to spacing); static scope check PASS; post-change runtime/analyzer/tests NOT RUN. | A02 local retest |
 
 | 2026-12-13 | A02–A05 | User mobile feedback and six screenshot comparison; rebuilt cinematic layouts from original archived web source and added splash lifecycle handling; 3 responsive tests authored, not executed. No other screen/asset/backend changes. | A02–A05 device retest |
+
+| 2026-12-13 | A02–A05 analyzer cleanup | User terminal: 1 info use_null_aware_elements at onboard_base.dart:45; six tests passed; user manually replaced conditional list element with ?background; re-analyze No issues found (5.1s). Mirrored same one-line fix on approved main; final revision tests and visual QA pending. | A02–A05 device retest |
 
 ## 8. Update template (append after each task)
 ```markdown

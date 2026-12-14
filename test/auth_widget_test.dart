@@ -102,20 +102,39 @@ void main() {
     expect(find.text('Attached'), findsOneWidget);
     expect(find.text('Not attached'), findsOneWidget);
     expect(find.text('authority-demo.pdf'), findsNothing);
+    // The review sheet is taller than this viewport. Scroll using actual
+    // gestures and require a hit-testable control before attempting a tap.
+    Future<void> tapReviewControl(Finder target) async {
+      final scrollable = find.byType(Scrollable);
+      final position = tester.state<ScrollableState>(scrollable).position;
+      position.jumpTo(position.minScrollExtent);
+      await tester.pumpAndSettle();
+      for (var attempt = 0;
+          attempt < 40 && target.hitTestable().evaluate().isEmpty;
+          attempt++) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -220));
+        await tester.pumpAndSettle();
+      }
+      expect(target.hitTestable(), findsOneWidget,
+        reason: 'Review control must be visible and reachable by scrolling');
+      await tester.tap(target.hitTestable());
+      await tester.pumpAndSettle();
+    }
+
     final submit = _button('Submit for verification');
-    await _tap(tester, submit);
+    await tapReviewControl(submit);
     expect(flow.page, PageId.review);
     expect(find.text('Confirm your information first.'), findsOneWidget);
-    await _tap(tester, find.byType(CheckboxListTile));
-    await _tap(tester, submit);
+    await tapReviewControl(find.byType(CheckboxListTile));
+    await tapReviewControl(submit);
     expect(flow.page, PageId.documents);
     flow.hasAuthority = true;
     flow.go(PageId.review);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(_scene(ReviewScreen(flow), textScale: 1.5));
     await tester.pump();
-    await _tap(tester, find.byType(CheckboxListTile));
-    await _tap(tester, submit);
+    await tapReviewControl(find.byType(CheckboxListTile));
+    await tapReviewControl(submit);
     expect(flow.page, PageId.pending);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());

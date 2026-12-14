@@ -57,6 +57,64 @@ void _size(WidgetTester tester, Size size) {
 }
 
 void main() {
+  testWidgets('Review Maps link opens the validated URL and reports failure', (tester) async {
+    _size(tester, const Size(390, 740));
+    final flow = FlowController()..selectRole(Role.partner);
+    flow.go(PageId.review);
+    const link = 'https://maps.app.goo.gl/DemoPin';
+    flow.setProp('mapLink', link);
+    final opened = <Uri>[];
+    var succeeds = true;
+    await tester.pumpWidget(_scene(ReviewScreen(flow, openMapLink: (uri) async {
+      opened.add(uri);
+      return succeeds;
+    })));
+    await tester.pump();
+    final button = find.byKey(const ValueKey('review-map-link'));
+    expect(button, findsOneWidget);
+    expect(tester.widget<Text>(find.text(link)).style?.decoration, TextDecoration.underline);
+    for (var attempt = 0;
+        attempt < 40 && button.hitTestable().evaluate().isEmpty;
+        attempt++) {
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -220));
+      await tester.pumpAndSettle();
+    }
+    expect(button.hitTestable(), findsOneWidget);
+    await tester.tap(button.hitTestable());
+    await tester.pumpAndSettle();
+    expect(opened, [Uri.parse(link)]);
+    expect(flow.page, PageId.review);
+    succeeds = false;
+    await tester.tap(button.hitTestable());
+    await tester.pumpAndSettle();
+    expect(find.text('Could not open Google Maps link.'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
+  testWidgets('Review does not launch an invalid or missing Maps link', (tester) async {
+    _size(tester, const Size(390, 740));
+    final flow = FlowController()..selectRole(Role.partner);
+    flow.go(PageId.review);
+    var calls = 0;
+    for (final link in ['', 'https://example.com/maps']) {
+      flow.setProp('mapLink', link);
+      await tester.pumpWidget(_scene(ReviewScreen(flow, openMapLink: (_) async {
+        calls++;
+        return true;
+      })));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('review-map-link')), findsNothing);
+      if (link.isNotEmpty) {
+        expect(find.text(link), findsOneWidget);
+      }
+    }
+    expect(calls, 0);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
+
   testWidgets('Review displays all entered data and routes each edit action', (tester) async {
     _size(tester, const Size(390, 740));
     final flow = FlowController()..selectRole(Role.partner);

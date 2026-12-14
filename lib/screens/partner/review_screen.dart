@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/flow.dart';
 import '../../core/theme.dart';
+import '../../core/validation.dart';
 import '../../widgets/partner_widgets.dart';
 
 class ReviewScreen extends StatefulWidget {
   final FlowController flow;
-  const ReviewScreen(this.flow, {super.key});
+  final Future<bool> Function(Uri)? openMapLink;
+  const ReviewScreen(this.flow, {super.key, this.openMapLink});
 
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();
@@ -15,9 +18,31 @@ class _ReviewScreenState extends State<ReviewScreen> {
   bool agree = false;
   String error = '';
 
+  Future<void> _openMapLink(String value) async {
+    final link = value.trim();
+    if (mapsLinkCheck(link) != null) return;
+    var opened = false;
+    try {
+      final uri = Uri.parse(link);
+      final opener = widget.openMapLink;
+      opened = opener != null
+        ? await opener(uri)
+        : await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      // An unavailable platform handler also receives the fallback message.
+      opened = false;
+    }
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open Google Maps link.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final f = widget.flow;
+    final mapLink = f.prop('mapLink');
     return PartnerShell(
       flow: f, step: 3, back: PageId.documents,
       title: 'One last look.',
@@ -55,7 +80,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
             _ReviewField('City / district', f.prop('city')),
             _ReviewField('Complete address', f.prop('address')),
             _ReviewField('Property phone', f.prop('hotelPhone')),
-            _ReviewField('Google Maps link', f.prop('mapLink')),
+            _ReviewField('Google Maps link', mapLink,
+              onTap: mapsLinkCheck(mapLink) == null
+                ? () => _openMapLink(mapLink) : null),
           ],
         ),
         _ReviewCard(
@@ -138,7 +165,8 @@ class _ReviewCard extends StatelessWidget {
 
 class _ReviewField extends StatelessWidget {
   final String label, value;
-  const _ReviewField(this.label, this.value);
+  final VoidCallback? onTap;
+  const _ReviewField(this.label, this.value, {this.onTap});
 
   @override
   Widget build(BuildContext context) => Column(
@@ -146,8 +174,25 @@ class _ReviewField extends StatelessWidget {
       Text(label, style: const TextStyle(color: muted, fontSize: 12,
         fontWeight: FontWeight.w600)),
       const SizedBox(height: 3),
-      Text(value.trim().isEmpty ? 'Not provided' : value,
-        style: const TextStyle(color: ink, fontSize: 14, height: 1.4)),
+      if (onTap != null)
+        TextButton(
+          key: const ValueKey('review-map-link'),
+          onPressed: onTap,
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.blue.shade800,
+            minimumSize: const Size(48, 48),
+            padding: EdgeInsets.zero,
+            alignment: Alignment.centerLeft,
+            textStyle: const TextStyle(fontSize: 14, height: 1.4),
+          ),
+          child: Text(value.trim(), softWrap: true,
+            style: TextStyle(color: Colors.blue.shade800,
+              decoration: TextDecoration.underline,
+              decorationColor: Colors.blue.shade800)),
+        )
+      else
+        Text(value.trim().isEmpty ? 'Not provided' : value,
+          style: const TextStyle(color: ink, fontSize: 14, height: 1.4)),
     ],
   );
 }

@@ -75,6 +75,15 @@ class FlowController extends ChangeNotifier {
     if (status == 'pending') { go(PageId.pending); return; }
     go([PageId.property, PageId.address, PageId.documents, PageId.review][stage.clamp(0,3).toInt()]);
   }
+  void logoutTraveller() {
+    if (partner) return;
+    role = null;
+    recovery = false;
+    email = 'traveller@example.com';
+    otp = '246810';
+    fields.clear();
+    go(PageId.login);
+  }
   void nextPartner(int next, PageId page) { stage = next; saveProperty(); go(page); }
   void submitProperty() { status = 'pending'; saveProperty(); go(PageId.pending); }
   void approveProperty() { status = 'approved'; saveProperty(); go(PageId.approved); }

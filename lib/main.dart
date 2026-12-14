@@ -20,6 +20,7 @@ import 'screens/partner/review_screen.dart';
 import 'screens/partner/pending_screen.dart';
 import 'screens/partner/approved_screen.dart';
 import 'screens/dashboard_boundary_screen.dart';
+import 'screens/traveller/traveller_dashboard_screen.dart';
 
 void main()=>runApp(const StayLoApp());
 class StayLoApp extends StatelessWidget{
@@ -53,7 +54,7 @@ class _FlowHostState extends State<FlowHost>{
  PageId.review=>ReviewScreen(flow),
  PageId.pending=>PendingScreen(flow),
  PageId.approved=>ApprovedScreen(flow),
- PageId.travellerDashboard=>DashboardBoundaryScreen(flow,false),
+ PageId.travellerDashboard=>TravellerDashboardScreen(flow),
  PageId.partnerDashboard=>DashboardBoundaryScreen(flow,true),
  };
  final onboarding = flow.page == PageId.discover ||

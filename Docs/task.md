@@ -4,7 +4,7 @@
 ## Status key
 - [x] DRAFT = source written / inspected structurally; **not verified** at runtime.
 - [ ] TODO = not implemented. BLOCKED = reason noted. VERIFIED = locally analyzed, tested and relevant visual/interaction checks actually passed.
-- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. User-local d34acaf: analyzer PASS (2.8s), tests 14 pass / 6 fail (11s); all failures were responsive matrix cases. User-local b70be40 analyzer FAIL (2.6s), one expected_token error in booking_intro_screen.dart:77:5; flutter test showed +3/-3 with two widget files failing compilation and a compiler exit, not a complete suite run. A05 one-bracket correction drafted; latest analyzer/tests/device pending. Device visual checks pending; no fully verified Flutter screen yet.
+- User-local analyzer and three flow tests passed on the S04 baseline. Android build/install and splash rendering observed. A02–A05 revised source: user-local analyzer passed after the one-line null-aware element fix; six tests passed before that equivalent syntax change. User-local d34acaf: analyzer PASS (2.8s), tests 14 pass / 6 fail (11s); all failures were responsive matrix cases. User-local b70be40 analyzer FAIL (2.6s), one expected_token error in booking_intro_screen.dart:77:5; flutter test showed +3/-3 with two widget files failing compilation and a compiler exit, not a complete suite run. A05 one-bracket correction drafted. User-local 8502d4f: clean working tree before/after pull, analyzer 1 info (curly_braces_in_flow_control_structures, validation.dart:94:41, 40.2s), +25 All tests passed (13s), including responsive matrix. Approved lint-only cleanup drafted; re-analyze/test latest revision and device visual checks pending; no fully verified Flutter screen yet.
 
 ## Revised baseline progress (screen count, not project completion)
 | Area | Baseline target | Draft native real screens | Pending real screens | Verified |
@@ -40,7 +40,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A04 | DRAFT — device feedback: invisible labels and insufficient angle change addressed; retest NEXT | room_tour_intro_screen.dart | black text, ivory unselected/gold selected, distinct original Window/Bed/Room photo assets with 350ms crossfade and 12s zoom, 1800ms circular reveal, 16s orbit, gold CTA; photo-angle preview only |
 | A05 | DRAFT — missing closing bracket corrected; retest NEXT | booking_intro_screen.dart | 44% forest/ivory split, curved photo, animated green booking pass (1800ms after stagger), Get started |
 | A06 | DRAFT — refined | login_screen.dart | valid email and nonempty 8+ password, live gating, eye toggle, four-colour mock Google; no role selector |
-| A07 | DRAFT — reference role UI refined | role_screen.dart | forest canvas, original Swat-inspired photo cards, 12s zoom-out, role signup/login; local tests and visual QA pending |
+| A07 | DRAFT — tests pass on 8502d4f | role_screen.dart | forest canvas, original Swat-inspired photo cards, 12s zoom-out, role signup/login; role tests passed on 8502d4f; device visual QA pending |
 | A08 | DRAFT — refined | signup_screen.dart | required name, email syntax, fixed +92 with 10 national digits starting 3, 8+ characters/uppercase/lowercase/digit/special/no whitespace, first missing rule only (one concise message, hidden when valid), confirmation match, eye toggles, disabled until valid; mock Google |
 | A09 | DRAFT — refined | otp_screen.dart | six numeric cells, disabled until complete, wrong code error, resend clears, context-specific navigation; demo only |
 | A10 | DRAFT — welcome motion refined | account_verified_screen.dart + shared success shell | 900ms entry, finite drawn check/ripples and staggered copy, reduced motion, correct role next page; test pending |
@@ -48,7 +48,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A12 | DRAFT — refined | reset_password_screen.dart | same first-missing-rule message, confirmation match, disabled until valid |
 | A13 | DRAFT | password_updated_screen.dart | mock success -> login |
 | A14 | DRAFT | property_screen.dart | name/type/positive room count validation |
-| A15 | DRAFT — location validation refined | address_screen.dart | required region/city/address, fixed +92 mobile syntax, required Google Maps HTTPS share-link syntax, disabled Continue until valid; local test pending |
+| A15 | DRAFT — tests pass on 8502d4f | address_screen.dart | required region/city/address, fixed +92 mobile syntax, required Google Maps HTTPS share-link syntax, disabled Continue until valid; location tests passed on 8502d4f; lint-only retest and device QA pending |
 | A16 | DRAFT | documents_screen.dart | two mock sample files; no real upload |
 | A17 | DRAFT | review_screen.dart | editable values + confirmation; no submit if missing |
 | A18 | DRAFT | pending_screen.dart | pending demo status; explicit simulate approval |
@@ -57,8 +57,8 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A21 | TODO | Audit system back and role guards | prevents bypass/incorrect role; added flow tests |
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
-| A24 | DRAFT — corrective patch after 6 failing widget matrix cases | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases, retest corrective patch NEXT |
-| A25 | DRAFT — local 14 passed, 6 failed on d34acaf | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | all 25 expected tests pass (includes onboarding/account verified motion, role navigation and location validation tests); investigate any remaining failure before device QA |
+| A24 | DRAFT — matrix tests pass on 8502d4f | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases; all six passed as part of 25 on 8502d4f; device and final revision QA pending |
+| A25 | PASS on 8502d4f — 25/25 (13s); lint-only revision retest pending | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | 25 tests passed on user SDK; rerun after braces-only fix, then device QA |
 
 ## P2 — models and shared building blocks
 | ID | Status | One small action | Acceptance |

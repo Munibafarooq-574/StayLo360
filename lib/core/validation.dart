@@ -91,7 +91,9 @@ String? mapsLinkCheck(String? value) {
   if (RegExp(r'\s').hasMatch(link)) return error;
   final uri = Uri.tryParse(link);
   if (uri == null || uri.scheme != 'https' || uri.userInfo.isNotEmpty ||
-      uri.hasPort || !uri.hasAuthority) return error;
+      uri.hasPort || !uri.hasAuthority) {
+    return error;
+  }
   final host = uri.host.toLowerCase();
   final path = uri.path;
   if (host == 'maps.app.goo.gl') {

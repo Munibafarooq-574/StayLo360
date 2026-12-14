@@ -57,6 +57,71 @@ void _size(WidgetTester tester, Size size) {
 }
 
 void main() {
+  testWidgets('Review displays all entered data and routes each edit action', (tester) async {
+    _size(tester, const Size(390, 740));
+    final flow = FlowController()..selectRole(Role.partner);
+    flow.property.addAll({
+      'hotel': 'Demo Mountain Lodge', 'type': 'Lodge', 'rooms': '15',
+      'description': 'Sample description with a mountain view.',
+      'province': 'Khyber Pakhtunkhwa', 'city': 'Swat',
+      'address': 'Demo address', 'hotelPhone': '+923001234567',
+      'mapLink': 'https://maps.app.goo.gl/DemoPin',
+    });
+    flow.hasRegistration = true;
+    flow.hasAuthority = true;
+    flow.go(PageId.review);
+    await tester.pumpWidget(_scene(ReviewScreen(flow)));
+    await tester.pump();
+    for (final value in [...flow.property.values, 'registration-demo.pdf',
+      'authority-demo.pdf', 'Hotel registration / licence', 'Ownership / authority proof']) {
+      expect(find.text(value), findsOneWidget);
+    }
+    expect(find.text('Attached'), findsNWidgets(2));
+    for (final entry in {
+      'review-edit-property': PageId.property,
+      'review-edit-address': PageId.address,
+      'review-edit-documents': PageId.documents,
+    }.entries) {
+      await _tap(tester, find.byKey(ValueKey(entry.key)));
+      expect(flow.page, entry.value);
+      flow.go(PageId.review);
+    }
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
+  testWidgets('Review keeps confirmation and document submission guards', (tester) async {
+    _size(tester, const Size(320, 600));
+    final flow = FlowController()..selectRole(Role.partner);
+    flow.go(PageId.review);
+    flow.hasRegistration = true;
+    await tester.pumpWidget(_scene(ReviewScreen(flow), textScale: 1.5));
+    await tester.pump();
+    expect(find.text('Not provided'), findsNWidgets(9));
+    expect(find.text('Attached'), findsOneWidget);
+    expect(find.text('Not attached'), findsOneWidget);
+    expect(find.text('authority-demo.pdf'), findsNothing);
+    final submit = _button('Submit for verification');
+    await _tap(tester, submit);
+    expect(flow.page, PageId.review);
+    expect(find.text('Confirm your information first.'), findsOneWidget);
+    await _tap(tester, find.byType(CheckboxListTile));
+    await _tap(tester, submit);
+    expect(flow.page, PageId.documents);
+    flow.hasAuthority = true;
+    flow.go(PageId.review);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(_scene(ReviewScreen(flow), textScale: 1.5));
+    await tester.pump();
+    await _tap(tester, find.byType(CheckboxListTile));
+    await _tap(tester, submit);
+    expect(flow.page, PageId.pending);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
   testWidgets('Role cards keep the correct signup routes', (tester) async {
     _size(tester, const Size(390, 740));
     final flow = FlowController()..go(PageId.role);

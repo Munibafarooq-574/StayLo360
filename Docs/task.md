@@ -50,7 +50,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A14 | DRAFT | property_screen.dart | name/type/positive room count validation |
 | A15 | DRAFT — tests pass on 8502d4f | address_screen.dart | required region/city/address, fixed +92 mobile syntax, required Google Maps HTTPS share-link syntax, disabled Continue until valid; location tests passed on 8502d4f; lint-only retest and device QA pending |
 | A16 | DRAFT | documents_screen.dart | two mock sample files; no real upload |
-| A17 | DRAFT | review_screen.dart | editable values + confirmation; no submit if missing |
+| A17 | DRAFT — complete review cards | review_screen.dart | labelled property name/type/rooms/description, province/city/address/phone/Maps link, individual sample document names and attached/missing states; existing edit and confirmation guards; 2 added widget tests pending |
 | A18 | DRAFT | pending_screen.dart | pending demo status; explicit simulate approval |
 | A19 | DRAFT | approved_screen.dart | mock approved -> correct partner destination |
 | A20 | DRAFT | flow.dart and main.dart | both role flows, recovery, draft resume, two placeholder dashboard boundaries |
@@ -58,7 +58,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | A22 | TODO | Consolidate repeating design tokens/buttons into reusable pieces without changing approved look | design.md; no duplicate new buttons |
 | A23 | TODO | Add reduced-motion support to existing motion and splash | animations skipped/paused appropriately |
 | A24 | DRAFT — matrix tests pass on 8502d4f | Fix keyboard/scroll/large-text overflow in existing forms and onboarding | content-sized headers, scroll fallback; matrix for 320/360/390/430 widths, 1.5 text scale, landscape, keyboard; d34acaf failed six matrix cases; all six passed as part of 25 on 8502d4f; device and final revision QA pending |
-| A25 | PASS on 8502d4f — 25/25 (13s); lint-only revision retest pending | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | 25 tests passed on user SDK; rerun after braces-only fix, then device QA |
+| A25 | PASS on 1cec2ca — 25/25 (12s); A17 tests pending | Run full pre-dashboard test suite after A24 fix and approved A08/A12 feedback refinement | user-local analyzer zero issues (2.2s), 25 tests passed (12s) on 1cec2ca; 27 tests expected after A17, rerun then device QA |
 
 ## P2 — models and shared building blocks
 | ID | Status | One small action | Acceptance |

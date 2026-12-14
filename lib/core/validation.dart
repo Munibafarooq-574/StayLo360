@@ -82,3 +82,31 @@ String? confirmPasswordCheck(String? value, String password) {
   if (value == null || value.isEmpty) return 'Confirm your password';
   return value == password ? null : 'Passwords do not match';
 }
+
+/// Checks a demo Google Maps share-link format, not the actual destination.
+String? mapsLinkCheck(String? value) {
+  final link = (value ?? '').trim();
+  if (link.isEmpty) return 'Google Maps link is required';
+  const error = 'Enter a valid Google Maps link';
+  if (RegExp(r'\s').hasMatch(link)) return error;
+  final uri = Uri.tryParse(link);
+  if (uri == null || uri.scheme != 'https' || uri.userInfo.isNotEmpty ||
+      uri.hasPort || !uri.hasAuthority) return error;
+  final host = uri.host.toLowerCase();
+  final path = uri.path;
+  if (host == 'maps.app.goo.gl') {
+    return RegExp(r'^/[A-Za-z0-9_-]+/?$').hasMatch(path) ? null : error;
+  }
+  if (host == 'goo.gl') {
+    return RegExp(r'^/maps/[A-Za-z0-9_-]+/?$').hasMatch(path) ? null : error;
+  }
+  if (const ['google.com', 'www.google.com', 'google.com.pk', 'www.google.com.pk'].contains(host)) {
+    return (path == '/maps' || path.startsWith('/maps/')) &&
+      (path.replaceFirst('/maps', '').replaceAll('/', '').isNotEmpty || uri.hasQuery)
+        ? null : error;
+  }
+  if (host == 'maps.google.com' || host == 'maps.google.com.pk') {
+    return (path.replaceAll('/', '').isNotEmpty || uri.hasQuery) ? null : error;
+  }
+  return error;
+}

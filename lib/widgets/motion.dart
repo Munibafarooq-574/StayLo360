@@ -20,7 +20,8 @@ class ZoomPhoto extends StatefulWidget {
   final Alignment alignment;
   final BoxFit fit;
   final Duration duration;
-  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover, this.duration = const Duration(seconds: 9)});
+  final bool zoomOutFirst;
+  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover, this.duration = const Duration(seconds: 9), this.zoomOutFirst = false});
   @override State<ZoomPhoto> createState() => _ZoomPhotoState();
 }
 class _ZoomPhotoState extends State<ZoomPhoto> with SingleTickerProviderStateMixin {
@@ -29,7 +30,7 @@ class _ZoomPhotoState extends State<ZoomPhoto> with SingleTickerProviderStateMix
   @override Widget build(BuildContext context) => ClipRect(child: AnimatedBuilder(
     animation: _zoom,
     child: Image.asset(assets+widget.file, width: double.infinity, height: double.infinity, fit: widget.fit, alignment: widget.alignment),
-    builder: (_, child) => Transform.scale(scale: 1+0.18*Curves.easeInOut.transform(_zoom.value), child: child),
+    builder: (_, child) => Transform.scale(scale: 1+0.18*Curves.easeInOut.transform(widget.zoomOutFirst ? 1 - _zoom.value : _zoom.value), child: child),
   ));
 }
 class Brand extends StatelessWidget {

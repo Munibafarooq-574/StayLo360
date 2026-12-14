@@ -128,9 +128,9 @@ Target:
 | Splash | forest-scrim Swat background, white StayLo gold 360°, drawn gold logo, ripple, CTA near safe bottom |
 | Onboarding | progress 3 segments, back/skip/brand, forest editorial top, cinematic image, light bottom, distinctive artwork |
 | Login/signup/recovery | scenic header + ivory sheet, readable field labels, stable CTA and Google mock, no role selector on login |
-| Role selection | photo-backed traveller/partner choices; clear action/description |
+| Role selection | full forest canvas, round back/centered brand, two stacked rounded image cards with gradient, gold role icon, white copy/circular arrow and gold login link; original Swat-inspired traveller and fictional hotel images; 12s zoom-out first and staggered entry; reduced motion static; scrollable at compact sizes |
 | OTP/success | clear email, six cells, resend feedback, animated success; avoid clutter |
-| Partner setup | 4-step progress; property, location, docs, review; next/back and validation; sample status screen |
+| Partner setup | 4-step progress; property, location, docs, review; next/back and validation; location requires region/city/address, fixed +92 mobile and Google Maps share-link syntax (no destination verification/API); sample status screen |
 | Traveller dashboard | ivory scroll, forest app bar, search, scenic hero, destination chips, hotel cards, bottom nav |
 | Hotel/room panels | strong photographic hierarchy, amenities, price in PKR, visible 360° action, anchored booking CTA |
 | 360° viewer | immersive dark/forest canvas, drag/zoom/compass or angle shortcuts, reset/pause/exit; sample disclosure |

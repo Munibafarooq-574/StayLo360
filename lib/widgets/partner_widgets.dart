@@ -9,7 +9,7 @@ class PartnerShell extends StatelessWidget {
  final PageId back;
  final String title,subtitle,button;
  final Widget body;
- final VoidCallback onNext;
+ final VoidCallback? onNext;
  const PartnerShell({super.key,required this.flow,required this.step,required this.back,required this.title,required this.subtitle,required this.body,required this.onNext,this.button='Continue'});
  @override
  Widget build(BuildContext context) {

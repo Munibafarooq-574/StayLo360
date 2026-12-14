@@ -57,6 +57,55 @@ void _size(WidgetTester tester, Size size) {
 }
 
 void main() {
+  testWidgets('Role cards keep the correct signup routes', (tester) async {
+    _size(tester, const Size(390, 740));
+    final flow = FlowController()..go(PageId.role);
+    await tester.pumpWidget(_scene(RoleScreen(flow)));
+    await tester.pump();
+    expect(find.text('Choose your role to create your account.'), findsOneWidget);
+    await _tap(tester, find.text('I’m a traveller'));
+    expect(flow.role, Role.traveller);
+    expect(flow.page, PageId.signup);
+    flow.go(PageId.role);
+    await _tap(tester, find.text('I’m a hotel partner'));
+    expect(flow.role, Role.partner);
+    expect(flow.page, PageId.signup);
+    await _tap(tester, find.text('Already have an account? Log in'));
+    expect(flow.page, PageId.login);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
+  testWidgets('Property location requires a Pakistan mobile and a Maps link', (tester) async {
+    _size(tester, const Size(390, 900));
+    final flow = FlowController()..selectRole(Role.partner);
+    flow.setProp('province', 'Khyber Pakhtunkhwa');
+    flow.go(PageId.address);
+    await tester.pumpWidget(_scene(AddressScreen(flow)));
+    await tester.pump();
+    expect(_enabled(tester, 'Continue'), isFalse);
+    expect(find.text('+92'), findsOneWidget);
+    await _enter(tester, 'property-city', 'Swat');
+    await _enter(tester, 'property-address', 'Demo street');
+    await _enter(tester, 'property-phone', '1001234567');
+    expect(find.text('Enter 10 digits starting with 3'), findsOneWidget);
+    await _enter(tester, 'property-map-link', 'https://example.com/maps');
+    expect(find.text('Enter a valid Google Maps link'), findsOneWidget);
+    expect(_enabled(tester, 'Continue'), isFalse);
+    await _enter(tester, 'property-phone', '3001234567');
+    expect(_enabled(tester, 'Continue'), isFalse);
+    await _enter(tester, 'property-map-link', 'https://maps.app.goo.gl/DemoPin');
+    expect(_enabled(tester, 'Continue'), isTrue);
+    await _tap(tester, _button('Continue'));
+    expect(flow.page, PageId.documents);
+    expect(flow.prop('hotelPhone'), '+923001234567');
+    expect(flow.prop('mapLink'), 'https://maps.app.goo.gl/DemoPin');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    flow.dispose();
+  });
+
   testWidgets('Login waits for valid fields and eye toggles visibility', (tester) async {
     _size(tester, const Size(360, 640));
     final flow = FlowController();

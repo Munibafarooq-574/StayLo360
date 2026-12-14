@@ -24,6 +24,23 @@ void main() {
     expect(mobileNationalNumber('03001234567'), '3001234567');
   });
 
+  test('Google Maps share link checks format and exact host only', () {
+    for (final link in ['', 'http://maps.app.goo.gl/DemoPin',
+      'https://maps.app.goo.gl/', 'https://www.google.com/maps',
+      'https://maps.app.goo.gl.example.com/DemoPin',
+      'https://evil.com/maps/place/Swat', 'https://user@maps.app.goo.gl/DemoPin',
+      'https://maps.app.goo.gl:8443/DemoPin', 'https://maps.app.goo.gl/a b']) {
+      expect(mapsLinkCheck(link), isNotNull, reason: link);
+    }
+    for (final link in ['https://maps.app.goo.gl/DemoPin',
+      'https://goo.gl/maps/DemoPin',
+      'https://www.google.com/maps/place/Swat',
+      'https://www.google.com/maps/search/?api=1&query=Swat',
+      'https://maps.google.com/?q=Swat']) {
+      expect(mapsLinkCheck(link), isNull, reason: link);
+    }
+  });
+
   test('New passwords meet all five rules and exact confirmation', () {
     for (final password in ['', 'Aa1!', 'lowercase1!', 'UPPERCASE1!',
       'NoNumber!', 'NoSymbol1', 'Demo 123!']) {

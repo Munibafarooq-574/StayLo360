@@ -3,12 +3,13 @@ import '../../controllers/traveller_controller.dart';
 import '../../core/flow.dart';
 import '../../core/theme.dart';
 import '../../models/hotel.dart';
-import '../../models/search_query.dart';
 import '../../widgets/app_bottom_nav.dart';
 import '../../widgets/hotel_card.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/search_controls.dart';
 import 'home_screen.dart';
+import 'booking_preview_sheet.dart';
+import '../../widgets/stay_results.dart';
 
 class TravellerDashboardScreen extends StatefulWidget {
   const TravellerDashboardScreen(this.flow, {super.key});
@@ -32,37 +33,10 @@ class _TravellerDashboardScreenState extends State<TravellerDashboardScreen> {
     if (_tab != value) setState(() => _tab = value);
   }
 
-  void _search() => _select(TravellerTab.search);
-
   void _openHotel(Hotel hotel) {
     showModalBottomSheet<void>(
       context: context, isScrollControlled: true, useSafeArea: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ClipRRect(borderRadius: BorderRadius.circular(16),
-                child: AspectRatio(aspectRatio: 16 / 9,
-                  child: Image.asset(assets + hotel.image, fit: BoxFit.cover,
-                    semanticLabel: 'Illustrative hotel photo',
-                    errorBuilder: (_, error, stack) => const ColoredBox(color: sage,
-                      child: Icon(Icons.image_not_supported_outlined, color: forest))))),
-              const SizedBox(height: 16),
-              Text(hotel.name, style: const TextStyle(fontSize: 24, color: forest, fontWeight: FontWeight.w700)),
-              Text('${hotel.destination.label}, Swat'),
-              const SizedBox(height: 8),
-              Text(nightlyPrice(hotel.nightlyRate), style: const TextStyle(color: forest, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 12),
-              const Text('Sample listing. Full hotel details, availability and virtual tour are not part of this dashboard preview.'),
-              const SizedBox(height: 16),
-              GoldButton('Close', () => Navigator.pop(context), dark: true),
-            ],
-          ),
-        ),
-      ),
+      builder: (context) => BookingPreviewSheet(hotel: hotel, onSubmit: _controller.submitDemo),
     );
   }
 
@@ -89,36 +63,12 @@ class _TravellerDashboardScreenState extends State<TravellerDashboardScreen> {
     child: Text(text, style: const TextStyle(fontSize: 24, color: forest, fontWeight: FontWeight.w700)),
   );
 
-  Widget _searchPanel() {
-    final items = _controller.visibleHotels;
-    return _panel(TravellerTab.search, [
-      _heading('Search stays'),
-      SearchSummary(controller: _controller, onSearch: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${_controller.visibleHotels.length} sample stays found')));
-      }),
-      const SizedBox(height: 16),
-      Wrap(spacing: 8, runSpacing: 8, children: [
-        for (final entry in const [
-          (DiscoveryCategory.all, 'All'),
-          (DiscoveryCategory.roomPreview, 'Room preview planned'),
-          (DiscoveryCategory.mountain, 'Mountain'),
-          (DiscoveryCategory.budget, 'Under PKR 4,000'),
-        ])
-          ChoiceChip(label: Text(entry.$2), selected: _controller.query.category == entry.$1,
-            onSelected: (_) => _controller.selectCategory(entry.$1)),
-      ]),
-      const SizedBox(height: 16),
-      Text('${items.length} sample stays · dates and party are preferences only'),
-      if (_controller.query.category == DiscoveryCategory.roomPreview)
-        const Text('Interactive 360° tours are planned for a later phase.'),
-      const SizedBox(height: 12),
-      if (items.isEmpty) ...[
-        const Text('No sample stays match. Try another destination or category.'),
-        TextButton(onPressed: _controller.resetFilters, child: const Text('Clear filters')),
-      ] else _list(items),
-    ]);
-  }
+  Widget _searchPanel() => _panel(TravellerTab.search, [
+    _heading('Search stays'),
+    LocationSearch(controller: _controller),
+    const SizedBox(height: 16),
+    StayResults(controller: _controller, onOpen: _openHotel),
+  ]);
 
   Widget _savedPanel() => _panel(TravellerTab.saved, [
     _heading('Saved stays'),
@@ -133,10 +83,20 @@ class _TravellerDashboardScreenState extends State<TravellerDashboardScreen> {
 
   Widget _tripsPanel() => _panel(TravellerTab.trips, [
     _heading('My trips'),
-    const Icon(Icons.calendar_today_outlined, size: 48, color: forest),
-    const SizedBox(height: 12),
-    const Text('No trips yet.', textAlign: TextAlign.center),
-    const Text('Booking and trip management will be added in a later phase.', textAlign: TextAlign.center),
+    if (_controller.requests.isEmpty) ...[
+      const Icon(Icons.calendar_today_outlined, size: 48, color: forest),
+      const SizedBox(height: 12),
+      const Text('No trips yet.', textAlign: TextAlign.center),
+      const Text('Booking and trip management will be added in a later phase.', textAlign: TextAlign.center),
+    ] else ...[
+      const Text('Demo requests · not confirmed reservations', style: TextStyle(color: muted)),
+      for (final draft in _controller.requests)
+        ListTile(
+          title: Text(draft.hotel.name),
+          subtitle: Text('${draft.room.name} · ${draft.guests} guests · ${draft.quantity} rooms'),
+          trailing: const Icon(Icons.receipt_long_outlined, color: forest),
+        ),
+    ],
     const SizedBox(height: 20),
     GoldButton('Explore stays', () => _select(TravellerTab.explore), dark: true),
   ]);
@@ -161,7 +121,7 @@ class _TravellerDashboardScreenState extends State<TravellerDashboardScreen> {
         if (!didPop && _tab != TravellerTab.explore) _select(TravellerTab.explore);
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: _tab == TravellerTab.explore ? null : AppBar(
           backgroundColor: forest, foregroundColor: mist,
           automaticallyImplyLeading: false,
           title: const Brand(width: 112),
@@ -171,13 +131,14 @@ class _TravellerDashboardScreenState extends State<TravellerDashboardScreen> {
             const SizedBox(width: 8),
           ],
         ),
-        body: SafeArea(top: false, bottom: false,
+        body: SafeArea(top: _tab == TravellerTab.explore, bottom: false,
           child: IndexedStack(index: _tab.index, children: [
-            HomeScreen(controller: _controller, onSearch: _search, onOpenHotel: _openHotel),
-            _searchPanel(),
-            _tripsPanel(),
-            _savedPanel(),
-            _accountPanel(),
+            TickerMode(enabled: _tab == TravellerTab.explore,
+              child: HomeScreen(controller: _controller, onOpenAccount: () => _select(TravellerTab.account), onOpenHotel: _openHotel)),
+            TickerMode(enabled: _tab == TravellerTab.search, child: _searchPanel()),
+            TickerMode(enabled: _tab == TravellerTab.trips, child: _tripsPanel()),
+            TickerMode(enabled: _tab == TravellerTab.saved, child: _savedPanel()),
+            TickerMode(enabled: _tab == TravellerTab.account, child: _accountPanel()),
           ]),
         ),
         bottomNavigationBar: AppBottomNav(selected: _tab, onSelect: _select),

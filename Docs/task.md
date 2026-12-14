@@ -18,6 +18,12 @@
 | Total | 48 | 19 | 29 | 0 |
 A shared tour counts once. The partner dashboard remains a placeholder; the traveller home now has a native draft. **19/48 = 39.6% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
+### Approved Explore redesign — T01 follow-up (14 Dec 2026)
+- User confirmed StayLo360 main and explicitly approved the final Explore prototype implementation. Clean checkout at `4906e20`; user-local baseline analyzer zero issues and 36 tests passed. That evidence predates this redesign.
+- R04 exception: T01 and only its directly needed B01/B05/B09/B10, query/filter controls and room/booking preview sheets. Roman Urdu scenic header, typed city search (including unmatched-city empty state), six sample destinations and listings, sample review averages/counts, minimum room rate in PKR, filters/sort, independent saved action, entire card opens room picker. No date/guest form or Choose a room button on Explore itself. Reused photos and tokens; fixed-frame cinematic image animation and reduced-motion fallback; curved animated champagne/gold five-tab nav. After room selection, dates/guests/rooms/notes, validated quote and local demo request review; no actual reservation. Existing tab shell retained, full route-level T02–T12 still pending.
+- 15 Dart files changed/new including test/traveller_dashboard_test.dart (three new tests plus updated existing cases; 39 expected tests). Basic delimiter counts, relative imports, image filename checks and git diff --check PASS. Dart/Flutter not installed: dart format, pub get, analyze, targeted test, full test and Chrome launch attempted, all exit 127 (command not found); Android visual/animation/device QA NOT RUN. No actual vendor uploads, API, panorama renderer, package changes or unrelated screens. Native visual parity and test results unverified. User explicitly approved committing and pushing this draft to StayLo360 main; local Flutter verification remains pending.
+- Next: verify T01 with Flutter analyzer and tests, then connected Samsung: greeting, location suggestions/unknown city, filters, price/review, room form/validation, quote/review, saved action, nav animation, narrow/large text, keyboard and reduced motion. Resolve issues before T02.
+
 ### Latest user-approved Phase 1 checkpoint
 - User-reported e7c4949: dependency resolution succeeded, analyzer No issues found (2.2s), +29 All tests passed (13s); Android Kotlin incremental cache build failed repeatedly initially; user subsequently reported A17 now runs correctly. No fresh device logs or fallback verification.
 - R04 approved Phase 1 exception: T01 and minimal dependencies B01/B05/B09/B10 plus shared query controls. Native traveller home wired into existing flow; Explore/Search/Trips/Saved/Account tabs with sample-only Search and Saved previews, empty Trips and demo logout, no full T02/T09/T10/T11 route claims. Date/party values are preferences, not inventory checks. Actual 360° tour, room/booking, backend and partner dashboard unchanged. Existing assets reused.
@@ -72,12 +78,12 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 | B02 | TODO | Add typed Room model and fixture list | positive PKR rates, capacities, hotel reference |
 | B03 | TODO | Add TourAsset kind and sample fixtures | angle vs panorama distinguished |
 | B04 | TODO | Add typed Booking/BookingStatus model | dates, ID, roomId, total/status |
-| B05 | DRAFT — destination/category filters and saved IDs; extended filters pending | Add traveller controller for selection/filter/saved IDs | tested filter/save toggle |
+| B05 | DRAFT — typed locality, filters/sort, saved IDs and local demo requests; verification pending | Add traveller controller for selection/filter/saved IDs | tested filter/save toggle |
 | B06 | TODO | Add booking controller and PKR/date formatters | tested nights/total/invalid dates |
 | B07 | TODO | Add partner controller for mock rooms/requests/property | observable updates, consistent fixture IDs |
 | B08 | TODO | Define shared shell/top bar | responsive layout and back semantics |
-| B09 | DRAFT — traveller navigation; partner variant pending | Define role-aware bottom nav | correct tabs, accessible selected state |
-| B10 | DRAFT — shared hotel card | Build HotelCard | one design for home/search/saved |
+| B09 | DRAFT — animated dent traveller navigation; partner variant pending | Define role-aware bottom nav | correct tabs, accessible selected state |
+| B10 | DRAFT — shared animated image hotel card; verification pending | Build HotelCard | one design for home/search/saved |
 | B11 | TODO | Build RoomCard | one design for selection and management |
 | B12 | TODO | Build StatusChip and PriceText | consistent statuses and PKR |
 | B13 | TODO | Build AppStateView | consistent empty/loading/error |
@@ -86,7 +92,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 ## P3 — traveller frontend (10 new real screens, ordered)
 | ID | Status | New file (under lib/screens/) | Acceptance |
 |---|---|---|---|
-| T01 | DRAFT — Phase 1 native home/tab shell; analyzer/tests/device NOT RUN | traveller/home_screen.dart | replace traveller dashboard boundary with home, search entry/destinations/cards/nav |
+| T01 | DRAFT — approved Explore redesign; latest analyzer/tests/device NOT RUN | traveller/home_screen.dart | replace traveller dashboard boundary with home, search entry/destinations/cards/nav |
 | T02 | TODO | traveller/search_screen.dart | filter destination/dates/guests/price/360°, empty state |
 | T03 | TODO | traveller/hotel_detail_screen.dart | selected hotel imagery/amenities/price, room and tour actions |
 | T04 | TODO | shared/room_tour_screen.dart | shared angle viewer with drag, buttons, zoom, reset and return context; truthful preview |
@@ -106,12 +112,12 @@ All TODO; no code was generated by this document revision. Perform after P0/P1/P
 |---|---|---|---|---|
 | N01 | TODO | A20,A21,T01 | Add explicit guest session + Browse as guest (core/flow.dart, login_screen.dart, main.dart) | can browse without registered role; partner guard unchanged |
 | N02 | TODO | N01,T07 | Add single pending-auth action and guest prompt (flow/navigation, shared confirmation) | login/role/signup traveller resumes selected booking; cancel/partner clears intent |
-| N03 | TODO — minimal typed home query drafted; extended fields pending | B01,B02,B05 | Create typed SearchQuery (models/search_query.dart) incl basis, dates/rooms/guests, filters | unit tests on defaults/validation |
-| N04 | TODO | N03 | Extend TravellerController for locality, price, rating, amenities, type, available/policy flags and 360°, sort/reset | deterministic filtered IDs and count, no invented fixture flags |
+| N03 | TODO — typed locality and filters drafted in T01; remaining fields/verification pending | B01,B02,B05 | Create typed SearchQuery (models/search_query.dart) incl basis, dates/rooms/guests, filters | unit tests on defaults/validation |
+| N04 | TODO — partial T01 filters/sort; remaining flags and verification pending | N03 | Extend TravellerController for locality, price, rating, amenities, type, available/policy flags and 360°, sort/reset | deterministic filtered IDs and count, no invented fixture flags |
 | N05 | TODO | N03,B06 | Create canonical PriceQuote (models/price_quote.dart, booking_controller.dart) | integer PKR sum, eligible discount, nonnegative sample fees, invalid dates/capacity rejected |
 | N06 | TODO — initial home destination/date/party controls drafted | N03,B08 | Create SearchSummary, date-range and guest/room sheet components (widgets/search_controls.dart) | shared editable query, validate checkout > checkin, limits |
 | N07 | TODO | N04,N06 | Add SortFilterSheet and filter chip row, Apply/Reset | typed choices and no-results reset; draft vs applied query separated |
-| N08 | TODO — manual nearby and destination chips drafted; full collections pending | T01,N06 | Extend home with sample Nearby locality picker, destination rail and discovery cards (home_screen.dart, destination_tile.dart) | no GPS, routes/query correct, Pakistani sample imagery |
+| N08 | TODO — destination rail and discovery cards drafted in T01; full collections/Nearby/map pending | T01,N06 | Extend home with sample Nearby locality picker, destination rail and discovery cards (home_screen.dart, destination_tile.dart) | no GPS, routes/query correct, Pakistani sample imagery |
 | N09 | TODO | T02,N04,N05,N07 | Extend search: result count, labelled basis, list/card carousel, local context and filters | count/quote/photo count/favourites correct, no hidden fees |
 | N10 | TODO | N04,N05 | Build schematic DemoMapCanvas + PriceMarker + MapHotelPreview (widgets/map_widgets.dart) | sample unit positions, no live map, active marker and fallback |
 | N11 | TODO | N09,N10 | **NEW ROUTE** traveller/discovery/map_search_screen.dart | list/map toggle, same visible IDs + filters + quote, selected marker opens detail, return preserves state |

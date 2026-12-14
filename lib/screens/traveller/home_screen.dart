@@ -2,123 +2,126 @@ import 'package:material_ui/material_ui.dart';
 import '../../controllers/traveller_controller.dart';
 import '../../core/theme.dart';
 import '../../models/hotel.dart';
-import '../../models/search_query.dart';
-import '../../widgets/hotel_card.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/search_controls.dart';
+import '../../widgets/stay_results.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
-    super.key, required this.controller, required this.onSearch,
+    super.key, required this.controller, required this.onOpenAccount,
     required this.onOpenHotel,
   });
   final TravellerController controller;
-  final VoidCallback onSearch;
+  final VoidCallback onOpenAccount;
   final ValueChanged<Hotel> onOpenHotel;
 
-  void _category(DiscoveryCategory value) {
-    controller.selectCategory(value);
-    onSearch();
-  }
+  static const _valleys = [
+    (Destination.kalam, 'swat-lodge.jpg'),
+    (Destination.malamJabba, 'role-traveller.jpg'),
+    (Destination.bahrain, 'room-window.jpg'),
+    (Destination.mingora, 'role-partner.jpg'),
+    (Destination.naran, 'role-traveller.jpg'),
+    (Destination.hunza, 'swat-lodge.jpg'),
+  ];
+
+  Widget _header() => ClipRRect(
+    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30)),
+    child: Stack(children: [
+      Positioned.fill(child: Image.asset('${assets}swat-lodge.jpg',
+        fit: BoxFit.cover, alignment: Alignment.centerRight,
+        errorBuilder: (_, error, stack) => const ColoredBox(color: forest))),
+      Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [forest, forest.withValues(alpha: .8), forest.withValues(alpha: .4)])))),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(22, 20, 22, 23),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            const Brand(width: 104), const SizedBox(width: 8),
+            Expanded(child: Align(alignment: Alignment.centerRight, child: TextButton(
+              onPressed: onOpenAccount,
+              style: TextButton.styleFrom(foregroundColor: mist),
+              child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                Flexible(child: Text('Traveller', style: TextStyle(fontSize: 12))),
+                SizedBox(width: 6),
+                CircleAvatar(radius: 18, backgroundColor: warm,
+                  foregroundColor: forest, child: Text('T')),
+              ]),
+            ))),
+          ]),
+          const SizedBox(height: 15),
+          const EditorialTitle('Assalam-o-Alaikum!', 'Kahan chalna hai?', size: 30),
+          const SizedBox(height: 8),
+          const Text('Apne aglay safar ke liye stay dhoondein.',
+            style: TextStyle(color: mist, fontSize: 13)),
+          const SizedBox(height: 16),
+          LocationSearch(controller: controller),
+        ]),
+      ),
+    ]),
+  );
 
   @override
-  Widget build(BuildContext context) {
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: forest),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AspectRatio(
-                  aspectRatio: 2.1,
-                  child: Image.asset('${assets}swat-lodge.jpg', fit: BoxFit.cover,
-                    semanticLabel: 'Illustrative Swat mountain landscape',
-                    errorBuilder: (_, error, stack) => const ColoredBox(color: sage,
-                      child: Center(child: Icon(Icons.landscape_outlined, color: forest))),
+  Widget build(BuildContext context) => SingleChildScrollView(
+    key: const PageStorageKey('traveller-home-scroll'),
+    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    child: Center(child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 720),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _header(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+          child: Wrap(alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
+              const Text('Explore the valleys', style: TextStyle(fontFamily: 'serif',
+                color: forest, fontSize: 22)),
+              const Text('Sample destinations', style: TextStyle(color: muted, fontSize: 10)),
+            ]),
+        ),
+        SizedBox(
+          height: 110 + (MediaQuery.textScalerOf(context).scale(12) - 12).clamp(0, 20).toDouble(),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 22),
+            itemCount: _valleys.length, separatorBuilder: (_, index) => const SizedBox(width: 10),
+            itemBuilder: (context, index) {
+              final (destination, image) = _valleys[index];
+              final selected = controller.query.location.toLowerCase() == destination.label.toLowerCase();
+              return Semantics(selected: selected, button: true, child: SizedBox(
+                width: 94,
+                child: Material(
+                  color: forest,
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(color: selected ? gold : Colors.transparent, width: 2),
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(27),
+                      topRight: Radius.circular(6), bottomLeft: Radius.circular(6), bottomRight: Radius.circular(6))),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: ValueKey('destination-${destination.name}'),
+                    onTap: () => controller.selectDestination(destination),
+                    child: Stack(children: [
+                      Positioned.fill(child: Image.asset(assets + image, fit: BoxFit.cover,
+                        semanticLabel: 'Illustrative destination photograph',
+                        errorBuilder: (_, error, stack) => const ColoredBox(color: forest))),
+                      const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(
+                        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                          colors: [Colors.transparent, forest])))),
+                      Positioned(left: 8, right: 5, bottom: 8, child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(destination.label, maxLines: 2, overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: mist, fontWeight: FontWeight.w700, fontSize: 12)),
+                          Text('${controller.hotels.where((h) => controller.matchesLocation(h, destination.label)).length} demo stay',
+                            style: const TextStyle(color: mist, fontSize: 10)),
+                        ],
+                      )),
+                    ]),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Hello, Traveller!', style: TextStyle(color: warm, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 8),
-                      const EditorialTitle('Find your next ', 'escape.', size: 32, inlineEmphasis: true),
-                      const SizedBox(height: 16),
-                      SearchSummary(controller: controller, onSearch: onSearch),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+              ));
+            },
           ),
         ),
-        const SizedBox(height: 20),
-        Wrap(
-          spacing: 8, runSpacing: 8,
-          children: [
-            ActionChip(avatar: const Icon(Icons.location_on_outlined, color: forest),
-              label: const Text('Nearby (sample)'), backgroundColor: sage,
-              onPressed: () async {
-                final selected = await chooseSampleDestination(
-                  context, controller.query.destination, nearby: true);
-                if (context.mounted && selected != null) {
-                  controller.selectDestination(selected);
-                  _category(DiscoveryCategory.all);
-                }
-              }),
-            ActionChip(avatar: const Icon(Icons.panorama_outlined, color: forest),
-              label: const Text('360° Tours (planned)'), backgroundColor: sage,
-              onPressed: () => _category(DiscoveryCategory.roomPreview)),
-            ActionChip(avatar: const Icon(Icons.landscape_outlined, color: forest),
-              label: const Text('Mountain'), backgroundColor: sage,
-              onPressed: () => _category(DiscoveryCategory.mountain)),
-            ActionChip(avatar: const Icon(Icons.account_balance_wallet_outlined, color: forest),
-              label: const Text('Budget'), backgroundColor: sage,
-              onPressed: () => _category(DiscoveryCategory.budget)),
-          ],
-        ),
-        const SizedBox(height: 24),
-        const Text('Explore destinations', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: forest)),
-        const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final destination in Destination.values)
-            ActionChip(
-              key: ValueKey('destination-${destination.name}'),
-              label: Text(destination.label),
-              avatar: const Icon(Icons.place_outlined, size: 18, color: forest),
-              onPressed: () {
-                controller.selectDestination(destination);
-                _category(DiscoveryCategory.all);
-              },
-            ),
-        ]),
-        const SizedBox(height: 24),
-        Row(children: [
-          const Expanded(child: Text('Recommended stays', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: forest))),
-          TextButton(onPressed: () { controller.resetFilters(); onSearch(); }, child: const Text('View all')),
-        ]),
-        const Text('Fictional stays · sample prices and images', style: TextStyle(color: muted, fontSize: 12)),
-        const SizedBox(height: 12),
-        for (final hotel in controller.hotels) ...[
-          HotelCard(hotel: hotel, saved: controller.isSaved(hotel.id),
-            onOpen: () => onOpenHotel(hotel), onToggleSaved: () => controller.toggleSaved(hotel.id)),
-          const SizedBox(height: 16),
-        ],
-      ],
-    );
-    return SingleChildScrollView(
-      key: const PageStorageKey('traveller-home-scroll'),
-      padding: const EdgeInsets.all(16),
-      child: Center(child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 720),
-        child: MediaQuery.disableAnimationsOf(context) ? content : Rise(child: content),
-      )),
-    );
-  }
+        Padding(padding: const EdgeInsets.fromLTRB(22, 20, 22, 16),
+          child: StayResults(controller: controller, onOpen: onOpenHotel)),
+      ]),
+    )),
+  );
 }

@@ -21,7 +21,9 @@ class ZoomPhoto extends StatefulWidget {
   final BoxFit fit;
   final Duration duration;
   final bool zoomOutFirst;
-  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover, this.duration = const Duration(seconds: 9), this.zoomOutFirst = false});
+  final double zoomAmount;
+  final String? semanticLabel;
+  const ZoomPhoto(this.file, {super.key, this.alignment = Alignment.center, this.fit = BoxFit.cover, this.duration = const Duration(seconds: 9), this.zoomOutFirst = false, this.zoomAmount = .18, this.semanticLabel});
   @override State<ZoomPhoto> createState() => _ZoomPhotoState();
 }
 class _ZoomPhotoState extends State<ZoomPhoto> with SingleTickerProviderStateMixin {
@@ -29,8 +31,9 @@ class _ZoomPhotoState extends State<ZoomPhoto> with SingleTickerProviderStateMix
   @override void dispose(){_zoom.dispose(); super.dispose();}
   @override Widget build(BuildContext context) => ClipRect(child: AnimatedBuilder(
     animation: _zoom,
-    child: Image.asset(assets+widget.file, width: double.infinity, height: double.infinity, fit: widget.fit, alignment: widget.alignment),
-    builder: (_, child) => Transform.scale(scale: 1+0.18*Curves.easeInOut.transform(widget.zoomOutFirst ? 1 - _zoom.value : _zoom.value), child: child),
+    child: Image.asset(assets+widget.file, width: double.infinity, height: double.infinity, fit: widget.fit, alignment: widget.alignment, semanticLabel: widget.semanticLabel,
+      errorBuilder: (_, error, stack) => const ColoredBox(color: sage, child: Center(child: Icon(Icons.image_not_supported_outlined, color: forest)))),
+    builder: (_, child) => Transform.scale(scale: 1+widget.zoomAmount*Curves.easeInOut.transform(widget.zoomOutFirst ? 1 - _zoom.value : _zoom.value), child: child),
   ));
 }
 class Brand extends StatelessWidget {

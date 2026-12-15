@@ -80,6 +80,22 @@ void main() {
       for (final tab in ['search', 'trips', 'saved', 'account', 'explore']) {
         await select(tester, tab);
         expect(tester.takeException(), isNull);
+        if (size.$2 == 1.5 && (tab == 'search' || tab == 'explore')) {
+          final sort = find.byKey(const ValueKey('explore-sort'));
+          await tester.ensureVisible(sort);
+          await tester.pumpAndSettle();
+          expect(tester.widget<DropdownButton<HotelSort>>(sort).isExpanded, isTrue);
+          expect(tester.getRect(sort).right, lessThanOrEqualTo(size.$1.width));
+          await tester.tap(sort);
+          await tester.pumpAndSettle();
+          final option = find.text(tab == 'search' ? 'Price: low first' : 'Recommended').hitTestable();
+          expect(option, findsOneWidget);
+          await tester.tap(option);
+          await tester.pumpAndSettle();
+          expect(tester.widget<DropdownButton<HotelSort>>(sort).value,
+            tab == 'search' ? HotelSort.priceLow : HotelSort.recommended);
+          expect(tester.takeException(), isNull);
+        }
       }
       await tester.pumpWidget(const SizedBox.shrink());
       flow.dispose();

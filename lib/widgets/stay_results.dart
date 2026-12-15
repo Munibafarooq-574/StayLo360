@@ -27,25 +27,35 @@ class StayResults extends StatelessWidget {
         DiscoveryFilterButton(controller: controller),
       ]),
       const SizedBox(height: 4),
-      Wrap(alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center, spacing: 8,
-        children: [
-          const Text('Demo listings · sample reviews & rates',
-            style: TextStyle(color: muted, fontSize: 11)),
-          DropdownButton<HotelSort>(
-            key: const ValueKey('explore-sort'),
-            value: controller.query.sort,
-            underline: const SizedBox.shrink(),
-            style: const TextStyle(color: forest, fontSize: 12, fontWeight: FontWeight.w600),
-            items: const [
-              DropdownMenuItem(value: HotelSort.recommended, child: Text('Recommended')),
-              DropdownMenuItem(value: HotelSort.priceLow, child: Text('Price: low first')),
-              DropdownMenuItem(value: HotelSort.priceHigh, child: Text('Price: high first')),
-              DropdownMenuItem(value: HotelSort.highestRating, child: Text('Highest rated')),
-            ],
-            onChanged: (sort) { if (sort != null) controller.sortBy(sort); },
-          ),
-        ]),
+      LayoutBuilder(builder: (context, constraints) {
+        final sortWidth = (180 * MediaQuery.textScalerOf(context).scale(12) / 12)
+            .clamp(0.0, constraints.maxWidth).toDouble();
+        return Wrap(alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center, spacing: 8,
+          children: [
+            const Text('Demo listings · sample reviews & rates',
+              style: TextStyle(color: muted, fontSize: 11)),
+            SizedBox(width: sortWidth, child: DropdownButton<HotelSort>(
+              key: const ValueKey('explore-sort'),
+              isExpanded: true,
+              value: controller.query.sort,
+              underline: const SizedBox.shrink(),
+              style: const TextStyle(color: forest, fontSize: 12, fontWeight: FontWeight.w600),
+              items: const [
+                DropdownMenuItem(value: HotelSort.recommended, child: Text('Recommended',
+                  maxLines: 1, overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: HotelSort.priceLow, child: Text('Price: low first',
+                  maxLines: 1, overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: HotelSort.priceHigh, child: Text('Price: high first',
+                  maxLines: 1, overflow: TextOverflow.ellipsis)),
+                DropdownMenuItem(value: HotelSort.highestRating, child: Text('Highest rated',
+                  maxLines: 1, overflow: TextOverflow.ellipsis)),
+              ],
+              onChanged: (sort) { if (sort != null) controller.sortBy(sort); },
+            )),
+          ],
+        );
+      }),
       const SizedBox(height: 12),
       if (items.isEmpty) ...[
         const Text('Is location mein koi demo stay nahi mila.',

@@ -51,6 +51,30 @@ class _AppBottomNavState extends State<AppBottomNav> with SingleTickerProviderSt
     super.dispose();
   }
 
+  TextStyle _labelStyle(TravellerTab tab) => TextStyle(fontSize: 11,
+    fontWeight: tab == widget.selected ? FontWeight.w800 : FontWeight.w500,
+    color: forest);
+
+  // Match the actual label layout, including inherited typography and the
+  // user's text scaler. Reserve room for both lines, icon and vertical gap.
+  double _navHeight(BuildContext context, double slot) {
+    final inherited = DefaultTextStyle.of(context);
+    var labelHeight = 0.0;
+    for (final tab in TravellerTab.values) {
+      final painter = TextPainter(
+        text: TextSpan(text: tab.label, style: inherited.style.merge(_labelStyle(tab))),
+        textScaler: MediaQuery.textScalerOf(context),
+        textDirection: Directionality.of(context),
+        textHeightBehavior: inherited.textHeightBehavior,
+        maxLines: 2,
+        ellipsis: '…',
+      )..layout(maxWidth: slot);
+      labelHeight = math.max(labelHeight, painter.height);
+      painter.dispose();
+    }
+    return math.max(94.0, 27 + 23 + 4 + labelHeight + 10);
+  }
+
   @override
   Widget build(BuildContext context) => SafeArea(
     top: false,
@@ -60,12 +84,11 @@ class _AppBottomNavState extends State<AppBottomNav> with SingleTickerProviderSt
         heightFactor: 1,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
-          child: SizedBox(
-            height: 94 + (MediaQuery.textScalerOf(context).scale(11) - 11).clamp(0, 22).toDouble(),
-            child: LayoutBuilder(builder: (context, constraints) {
+          child: LayoutBuilder(builder: (context, constraints) {
               final slot = constraints.maxWidth / TravellerTab.values.length;
               final reduced = MediaQuery.disableAnimationsOf(context);
-              return AnimatedBuilder(animation: _controller, builder: (context, _) {
+              return SizedBox(height: _navHeight(context, slot),
+                child: AnimatedBuilder(animation: _controller, builder: (context, _) {
                 final progress = reduced ? 1.0 : _controller.value;
                 final center = ((reduced ? _target : _position) + .5) * slot;
                 final jump = math.sin(math.pi * progress);
@@ -92,9 +115,7 @@ class _AppBottomNavState extends State<AppBottomNav> with SingleTickerProviderSt
                                   const SizedBox(height: 4),
                                   Text(tab.label, textAlign: TextAlign.center,
                                     maxLines: 2, overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(fontSize: 11,
-                                      fontWeight: tab == widget.selected ? FontWeight.w800 : FontWeight.w500,
-                                      color: forest)),
+                                    style: _labelStyle(tab)),
                                 ],
                               )),
                             ),
@@ -116,9 +137,8 @@ class _AppBottomNavState extends State<AppBottomNav> with SingleTickerProviderSt
                     ),
                   ],
                 );
-              });
+              }));
             }),
-          ),
         ),
       ),
     ),

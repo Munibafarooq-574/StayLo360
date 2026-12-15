@@ -18,6 +18,11 @@
 | Total | 48 | 19 | 29 | 0 |
 A shared tour counts once. The partner dashboard remains a placeholder; the traveller home now has a native draft. **19/48 = 39.6% route-level source drafts**, not verified completion/progress by effort. The web reference shows post-dashboard flows, but their native implementation is pending. Original baseline was 34; scope increased by 14 routes, not a code regression. Existing detail sections, sheets and route enhancements are not counted as additional screens. Optional polish beyond revised requirements excluded from baseline count.
 
+### T01 responsive correction — 15 Dec 2026
+- User-local pull to `2cf4290`: analyzer zero issues (31.1s); suite 38 passed / 1 failed (15s). Failing case: traveller dashboard 320×600 at 1.5 text scale, sort dropdown horizontal overflow 54px and nav label columns vertical overflow 2.5px. Local `pubspec.lock` was already modified; leave it untouched.
+- User explicitly approved narrow correction and push on main. Sort control uses measured available width and expanded dropdown with ellipsis; navigation measures actual scaled label heights and reserves icon/gap/padding while retaining the animated dent, colors, icons and selected behavior. Strengthened existing 320×600/1.5 test to open and select sort in both tabs; count remains 39.
+- Scope: lib/widgets/{stay_results,app_bottom_nav}.dart, test/traveller_dashboard_test.dart, Docs/task.md and memory.md only. No assets, dependencies, controllers, backend or unrelated routes changed. Git diff --check passed; dart format, pub get, analyze, targeted/full tests and Chrome launch attempted but SDK binaries unavailable (exit 127); latest fix remains DRAFT, not verified. Next: local pull, analyzer, targeted test and full suite, then Samsung QA before T02.
+
 ### Approved Explore redesign — T01 follow-up (14 Dec 2026)
 - User confirmed StayLo360 main and explicitly approved the final Explore prototype implementation. Clean checkout at `4906e20`; user-local baseline analyzer zero issues and 36 tests passed. That evidence predates this redesign.
 - R04 exception: T01 and only its directly needed B01/B05/B09/B10, query/filter controls and room/booking preview sheets. Roman Urdu scenic header, typed city search (including unmatched-city empty state), six sample destinations and listings, sample review averages/counts, minimum room rate in PKR, filters/sort, independent saved action, entire card opens room picker. No date/guest form or Choose a room button on Explore itself. Reused photos and tokens; fixed-frame cinematic image animation and reduced-motion fallback; curved animated champagne/gold five-tab nav. After room selection, dates/guests/rooms/notes, validated quote and local demo request review; no actual reservation. Existing tab shell retained, full route-level T02–T12 still pending.
@@ -92,7 +97,7 @@ Each row marked DRAFT needs local test and visual acceptance. Work top-down foll
 ## P3 — traveller frontend (10 new real screens, ordered)
 | ID | Status | New file (under lib/screens/) | Acceptance |
 |---|---|---|---|
-| T01 | DRAFT — approved Explore redesign; latest analyzer/tests/device NOT RUN | traveller/home_screen.dart | replace traveller dashboard boundary with home, search entry/destinations/cards/nav |
+| T01 | DRAFT — responsive correction after 38 pass / 1 fail; latest retest pending | traveller/home_screen.dart | replace traveller dashboard boundary with home, search entry/destinations/cards/nav |
 | T02 | TODO | traveller/search_screen.dart | filter destination/dates/guests/price/360°, empty state |
 | T03 | TODO | traveller/hotel_detail_screen.dart | selected hotel imagery/amenities/price, room and tour actions |
 | T04 | TODO | shared/room_tour_screen.dart | shared angle viewer with drag, buttons, zoom, reset and return context; truthful preview |
